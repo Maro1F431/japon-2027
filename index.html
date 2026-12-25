@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Japon, sous la neige · janvier 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e0482d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="mapwrap"><div id="map" aria-label="Carte Google du jour affiché"></div></div>
+
+<!-- the journal: one day at a time, the date strip to move between days -->
+<aside class="rail" id="rail">
+  <header class="rh">
+    <div class="rh-t">
+      <div class="rh-title"><h1>Le Japon, sous la neige</h1><p class="ey">6 janv. → 2 févr. 2027 · 27 nuits</p></div>
+      <!-- the one switch between the two modes of a day: read the plan, or plan it (hotels, options, places around) -->
+      <div class="mode" id="mode" role="tablist" aria-label="Mode"><button type="button" role="tab" data-mode="plan" aria-selected="true">Le plan</button><button type="button" role="tab" data-mode="explore" aria-selected="false">✦ Planifier</button></div>
+      <div class="rh-nav"><button type="button" id="prev" aria-label="Jour précédent" title="Jour précédent (←)">‹</button><button type="button" id="next" aria-label="Jour suivant" title="Jour suivant (→)">›</button></div>
+    </div>
+    <nav class="strip" id="strip" aria-label="Jours"></nav>
+  </header>
+  <div class="feed" id="feed"><p class="loading">Chargement du carnet…</p></div>
+</aside>
+
+<!-- map toolbar: search + categories, then hotels and favourites -->
+<div class="explore" id="explore" role="toolbar" aria-label="Explorer autour"></div>
+<button class="here" id="here" type="button" hidden>Rechercher dans cette zone</button>
+
+<!-- "plan this day": hotels, options and places around, as cards linked to the map -->
+<section class="explorer" id="explorer" hidden aria-label="Planifier ce jour"></section>
+<div class="grip" id="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largeur du carnet : glisser, ou flèches gauche et droite ; Entrée pour la largeur par défaut" title="Glisser pour redimensionner · double-clic : largeur par défaut"></div>
+<section class="sheet" id="sheet" hidden role="dialog" aria-label="Détail du lieu"></section>
+
+<button class="pibtn" id="pibtn" type="button" title="Pi voit ta carte"><i></i><span>Pi</span></button>
+<section class="pipanel" id="pipanel" hidden aria-label="Pi"></section>
+
+<div class="toast" id="toast" hidden></div>
+<div class="keybar" id="keybar" hidden></div>
+
+<script src="config.js"></script>
+<script src="data/trip.js"></script>
+<script src="data/videos.js"></script>
+<script src="data/local.js"></script>
+<script src="data/alts.js"></script>
+<script src="data/timing.js"></script>
+<script src="data/transport.js"></script>
+<script src="data/hotelprices.js"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>

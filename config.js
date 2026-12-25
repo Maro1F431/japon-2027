@@ -1,0 +1,1 @@
+window.CONFIG={"key":"AIzaSyCSoSfSI-x9E9xbdluAEVdQdkIxNUqktRA","mapId":"","static":true,"state":{"choices":{"onsen":"hakone","hok":"nobo","fin":"tokyo"},"favs":{},"hotels":{},"alts":{"yanaka":true}}};
