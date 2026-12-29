@@ -137,7 +137,7 @@ const PART = {
 	2: ["Partie 2 · à quatre", "L’hiver, avec Alexandre et Ossama", "Du 16 au 25 janvier : ski à Zaō, les singes des neiges, Kanazawa."],
 	3: ["Partie 3", "Retour à Tokyo, puis à deux", "Du 25 janvier au 2 février : trois jours avec Alexandre et Ossama, puis quatre jours à deux."],
 };
-const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 4, 2], ["Tokyo", 1, 2], ...(ch.neige == "yudanaka" ? [["Yudanaka", 2, 2], ["Kanazawa", 2, 2]] : [["Shibu Onsen", 1, 2], ["Kanazawa", 2, 2], ["Kusatsu", 1, 2]]), ["Tokyo", 4, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "ouest" ? "Hiroshima · Kobe" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
+const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 4, 2], ["Tokyo", 1, 2], ...(ch.neige == "yudanaka" ? [["Yudanaka", 2, 2], ["Kanazawa", 2, 2]] : ch.neige == "shibu" ? [["Shibu Onsen", 1, 2], ["Kanazawa", 2, 2], ["Kusatsu", 1, 2]] : [["Kanazawa", 2, 2], ["Kusatsu", 2, 2]]), ["Tokyo", 4, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "ouest" ? "Hiroshima · Kobe" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
 const COL = { 1: ["#1f5f4e", "#164637"], 2: ["#6fa592", "#4c8a77"], 3: ["#5a5f68", "#1d222a"] };
 
 function intro() {

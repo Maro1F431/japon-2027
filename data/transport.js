@@ -205,6 +205,8 @@ window.TRANSPORT = {
   "Aéroport d’Asahikawa>Haneda": ["plane", "Vol direct JAL ou Air Do, ~1 h 45 (le reste est de l’attente : départ vers 16 h 50) ; être à l’aéroport 1 h avant", 16000, "flights:AKJ:HND:2027-01-25", "~¥16 000, très variable : à vérifier"],
   "Chez Alexandre>Gare de Nagano": ["shinkansen", "Shinkansen Hokuriku, Tokyo → Nagano, ~1 h 20 à 1 h 40", 8300, "jreast"],
   "Gare de Kanazawa>Gare de Karuizawa": ["shinkansen", "Shinkansen Hakutaka, Kanazawa → Karuizawa, ~2 h (les Kagayaki ne s’y arrêtent pas)", 11000, "jreast", "~¥11 000, à vérifier"],
+  "Jigokudani, les singes>Gare de Nagano": ["bus", "30 à 40 min de marche, puis bus express direct jusqu’à la gare de Nagano, ~55 min ; toutes les 20 à 30 min, dernier à 17 h", 3000, null, "~¥3 000 en bus (billet combiné en ligne)"],
+  "Hôtel à Kusatsu>Gare de Naganohara-Kusatsuguchi": ["bus", "Bus JR depuis le terminal de Kusatsu, ~30 min", 780, null, "~¥780"],
   "Gare de Karuizawa>Hôtel à Kusatsu": ["bus", "Bus Kusakaru, sortie nord, quai 2 : 13 h → 14 h 18, sans réservation, premier arrivé premier servi", 2240, null, "¥2 240 à bord"],
   "Netsu-no-yu, le yumomi>Gare de Naganohara-Kusatsuguchi": ["bus", "Bus JR depuis le terminal de Kusatsu, ~30 min (le reste est du temps libre et le déjeuner)", 780, null, "~¥780"],
   "Gare de Naganohara-Kusatsuguchi>Chez Alexandre": ["train", "Express limité Kusatsu-Shima direct : 13 h 07 → Ueno 15 h 26, places réservées obligatoires, puis métro ou JR", 5900, "jreast", "~¥5 900"],
