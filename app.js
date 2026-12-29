@@ -553,7 +553,7 @@ const STAY_INFO = {
 	"Ryokan face au Fuji, ex. Shuhokaku Kogetsu (idée)": { zone: "Rive est du lac Kawaguchi", why: "Le Fuji en face de la chambre au-dessus du lac, et Chūreitō à 15 min le lendemain à l’aube.", r: 1800, q: "旅館 ホテル 富士山 見える" },
 	"Cross Hotel Sapporo (idée)": { zone: "Gare de Sapporo – Susukino", why: "Train direct pour Otaru et pour l’aéroport ; Susukino et Nijō à pied le soir.", r: 900 },
 	"Hôtel près de la gare (idée)": { zone: "Gare d’Asahikawa", why: "Bus de Sōunkyō et bus de l’aéroport devant la gare ; ramen d’Asahikawa et Furarito autour.", r: 700 },
-	"Hôtel à Shirogane Onsen (idée)": { zone: "Shirogane Onsen, Biei", why: "À côté de la cascade Shirahige et à quelques minutes de l’étang bleu : presque pas de route de nuit. Prendre le dîner à l’hôtel.", r: 1500, q: "ホテル 温泉" },
+	"Hôtel à Shirogane Onsen (idée)": { zone: "Shirogane Onsen, Biei", why: "À côté de la cascade Shirahige, à 3 min de bus de l’étang bleu ; le bus direct pour Asahikawa part du village. Prendre le dîner à l’hôtel.", r: 1500, q: "ホテル 温泉" },
 	"Hôtel avec onsen à Sōunkyō (idée)": { zone: "Village de Sōunkyō", why: "À pied du festival de glace et du téléphérique ; tous les hôtels du village ont un onsen.", r: 700, q: "ホテル 温泉" },
 	"Ryokan avec onsen à Noboribetsu (idée)": { zone: "Noboribetsu Onsen", why: "Dans la rue principale : Jigokudani à pied, l’eau des bains vient du cratère.", r: 800, q: "旅館 ホテル 温泉" },
 	"Hôtel au pied des pistes (idée)": { zone: "Furano, au pied des pistes", why: "Skis aux pieds ou presque ; la ville et ses restaurants à quelques minutes.", r: 2000 },
