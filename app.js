@@ -679,7 +679,7 @@ function ticketsBlock() {
 	for (const l of book) { const k = l.a[0] + ">" + l.b[0]; if (seen.has(k)) continue; seen.add(k); rows.push(l); }
 	const B = (k) => buyLink(k);
 	return `<div class="tix">
-<div class="tx-v"><b>Pas de JR Pass.</b> Tous nos trajets JR du voyage font ≈ ${yenE(jr)} par personne, étalés sur 4 semaines et 3 régions ; le JR Pass coûte ${yenE(80000)} pour 14 jours et ${yenE(100000)} pour 21 jours. Mieux vaut acheter chaque trajet. <a href="https://japanrailpass.net/en/" target="_blank" rel="noopener">JR Pass ↗</a></div>
+<div class="tx-v"><b>Pas de JR Pass.</b> Tous nos trajets JR du voyage font ≈ ${yenE(jr)} par personne, étalés sur 4 semaines et 3 régions ; le JR Pass coûte ${yenE(84000)} pour 14 jours et ${yenE(105000)} pour 21 jours. Mieux vaut acheter chaque trajet. <a href="https://japanrailpass.net/en/" target="_blank" rel="noopener">JR Pass ↗</a></div>
 <div class="tx-v"><b>Une carte Suica chacun,</b> sur le téléphone (Apple Wallet ou Google Wallet) : métro, trains locaux, bus de ville, aéroports, et même les konbini. Pas de billet à acheter pour tous les trajets marqués « carte Suica ».</div>
 <div class="tx-h">À réserver à l’avance</div>
 <ul class="tx-l">${rows.map((l) => { const b = B(l.L.buy); return `<li><span class="tx-d">${esc(String(l.when).replace(/ janv\.| févr\./, "").replace(/ → .*/, ""))}</span><span class="tx-w"><b>${esc((window.BOOKTITLE || {})[l.a[0] + ">" + l.b[0]] || l.a[0].replace(/^Depuis /, "") + " → " + l.b[0])}</b><small>${esc(l.L.plab ? eurify(l.L.plab) : "≈ " + yenE(l.L.price))}</small></span>${b ? `<a href="${b.url}" target="_blank" rel="noopener">${esc(b.lab.split(" (")[0])} ↗</a>` : ""}</li>`; }).join("")}</ul>
