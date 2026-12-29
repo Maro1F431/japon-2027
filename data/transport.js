@@ -181,6 +181,7 @@ window.TRANSPORT = {
   "Cascade Shirahige>Étang bleu": ["car", "En voiture, ~10 min"],
   "Étang bleu>Hôtel à Shirogane Onsen": ["car", "En voiture, ~10 min"],
   "Hôtel à Shirogane Onsen>Village de Sōunkyō": ["car", "En voiture, ~100 km : ~1 h 45 sur route sèche, compter 2 h 15 avec la neige"],
+  "Village de Sōunkyō>Téléphérique du Kurodake": ["walk", "À pied depuis le village, 5 à 10 min selon l’hôtel", 9000, null, "~¥9 000 la longue sortie en raquettes (¥7 000 la courte), téléphérique, guide et matériel compris"],
   "Sōunkyō>Aéroport d’Asahikawa": ["car", "En voiture, ~75 km : ~1 h 15 sur route sèche, compter 1 h 40 avec la neige ; rendre la voiture à l’aéroport"],
   "Marché de Nijō>Gare de Sapporo": ["walk", "À pied, ~25 min, en passant prendre les sacs à l’hôtel, ou taxi"],
   "Gare d’Asahikawa>Hôtel à Asahidake Onsen": ["bus", "Bus 66 « Ideyu-gō », départ de la gare d’Asahikawa (quai 9) à 14 h 15, dernier du jour, arrivée vers 15 h 50 à 16 h (~1 h 45 ; le reste est de l’attente)", 2300, null, "~¥2 300 à bord"],

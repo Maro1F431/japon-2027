@@ -2,7 +2,7 @@
 // and the fixed moments (opening, sunset, events). Durations in minutes, door to door, from known schedules (≈).
 // Short legs inside a city are estimated from the distance (walk, metro). See schedule() in app.js.
 window.TIMING = {
-  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "11:00", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:30", d10: "09:30", d11: "09:30", d12: "09:30", d12b: "09:30", d13: "10:00", d14: "10:00", d14b: "08:00", d15: "09:00", d16: "10:15", d16n: "10:00", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
+  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "11:00", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:30", d10: "09:30", d11: "09:30", d12: "09:30", d12b: "09:30", d13: "10:00", d14: "10:00", d14b: "08:00", d15: "09:00", d16: "10:15", d16n: "09:20", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
   // earliest time for a place (it opens then, or it's the right moment)
   at: { "Musée de la bière Sapporo": "14:00", "Kinkaku-ji": "10:30", "Umeda Sky Building": "16:15", "Imamiya Ebisu": "18:30", "Sanctuaire Yasaka": "18:30", "Pontochō": "20:00", "Shibuya Sky": "16:00", "Omoide Yokochō": "19:00", "Festival de glace": "19:30", "Shirakawa-gō": "16:30", "Ura-Namba": "19:30", "Dōtonbori": "18:30", "Hōzenji Yokochō": "20:30", "Zoo d’Asahiyama": "13:00", "Ryōgoku Kokugikan": "14:00", "Ginzan Onsen": "17:00", "Festival de glace du lac Shikotsu": "17:00", "Les monstres de neige": "16:00", "Akihabara": "16:30", "Gādo-shita d’Yūrakuchō": "19:30", "Marché extérieur de Tsukiji": "10:30", "teamLab Planets": "15:30", "Tsukishima, rue du monja": "19:00", "Tour de Tokyo": "21:00", "Jardin du musée Nezu": "11:00", "Sangenjaya, Sankaku Chitai": "19:30", "Fushimi Inari": "16:00", "Pagode Chūreitō": "15:45", "Mont Moiwa": "16:30", "Susukino": "19:00", "Kiyamachi": "20:00", "Furarito": "20:00", "Kurama-dera": "13:30", "Canal d’Otaru": "13:30", "Marché Kuromon": "11:00" },
   // a moment of the day: not before
@@ -16,7 +16,7 @@ window.TIMING = {
     "Kiyomizu-dera": 75, "Sannenzaka": 60, "Pontochō": 120, "Kinkaku-ji": 60, "Bambouseraie": 45, "Pont Togetsukyō": 45,
     "Kurama-dera": 60, "Kibune": 60, "Ginkaku-ji": 60, "Chemin du Philosophe": 45, "Ōwakudani": 60, "Torii du lac Ashi": 45,
     "Pagode Chūreitō": 60, "Les monstres de neige": 120, "Les pistes": 300, "Marché de Nijō": 60, "Susukino": 120, "Canal d’Otaru": 240,
-    "Mont Moiwa": 75, "Zoo d’Asahiyama": 180, "Un ramen d’Asahikawa": 45, "Festival de glace": 90, "Téléphérique du Kurodake": 120,
+    "Mont Moiwa": 75, "Zoo d’Asahiyama": 180, "Un ramen d’Asahikawa": 45, "Festival de glace": 90, "Téléphérique du Kurodake": 210,
     "Cascades Ginga et Ryūsei": 60, "Jigokudani": 60, "Pistes de Furano": 300, "Ski à Teine": 300, "Musée de la bière Sapporo": 90, "Meiji-jingū": 60, "Shibuya Sky": 75,
     "Omoide Yokochō": 90, "Golden Gai": 90, "Ōmichō": 75, "Higashi Chaya": 75, "Kenroku-en": 75, "Shirakawa-gō": 180, "Tōshōgū": 120,
     "Cascade de Kegon": 45, "Grand Bouddha de Kamakura": 60, "Ryōgoku Kokugikan": 180, "Château de Himeji": 120, "Ginzan Onsen": 90,
