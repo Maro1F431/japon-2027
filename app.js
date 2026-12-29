@@ -134,17 +134,17 @@ const AROUND_C = { food: "var(--food)", temple: "var(--temple)", shop: "var(--sh
 const feed = $("feed"), strip = $("strip");
 const PART = {
 	1: ["Partie 1 · à deux", "Mathilde découvre le Japon", "Du 6 au 16 janvier : Tokyo, Osaka, Kyoto, Hakone, le Fuji."],
-	2: ["Partie 2 · à quatre", "Le nord, avec Alexandre et Ossama", "Du 16 au 25 janvier : ski à Zaō, puis Hokkaido."],
+	2: ["Partie 2 · à quatre", "L’hiver, avec Alexandre et Ossama", "Du 16 au 25 janvier : ski à Zaō, les singes des neiges, Kanazawa."],
 	3: ["Partie 3", "Retour à Tokyo, puis à deux", "Du 25 janvier au 2 février : trois jours avec Alexandre et Ossama, puis quatre jours à deux."],
 };
-const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 3, 2], ["Tokyo", 1, 2], ["Sapporo", 2, 2], ["Biei", 1, 2], ["Sōunkyō", 2, 2], ["Tokyo", 4, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "nagano" ? "Nagano · Kanazawa" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
+const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 4, 2], ["Tokyo", 1, 2], ["Yudanaka", 2, 2], ["Kanazawa", 2, 2], ["Tokyo", 4, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "ouest" ? "Hiroshima · Kobe" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
 const COL = { 1: ["#1f5f4e", "#164637"], 2: ["#6fa592", "#4c8a77"], 3: ["#5a5f68", "#1d222a"] };
 
 function intro() {
 	const n = NIGHTS(), tk = n.filter((x) => x[0].startsWith("Tokyo")).reduce((a, x) => a + x[1], 0);
 	const cur = ROUTES.find(routeIs);
 	return `<div class="dside"><figure class="ph hero"><img src="${IMG("kinkaku")}" alt="Le Pavillon d’or sous la neige"><figcaption>Kinkaku-ji, Kyoto, un matin de neige</figcaption><div class="hov"><p class="kick">Vue d’ensemble · 6 janv. → 2 févr. 2027 · 27 nuits</p><h2 class="cities">Trois voyages en un</h2></div></figure>
-<p class="lead open">D’abord 10 nuits à deux pour que Mathilde découvre le Japon : une nuit à Tokyo, puis Osaka, Kyoto, un ryokan à Hakone et le Fuji. Ensuite l’hiver du nord avec Alexandre et Ossama : Zaō en Shinkansen, puis Hokkaido en avion. Enfin Tokyo dès le 25 : trois jours avec Alexandre et Ossama, puis quatre jours à deux pour vraiment profiter de la ville.</p>
+<p class="lead open">D’abord 10 nuits à deux pour que Mathilde découvre le Japon : une nuit à Tokyo, puis Osaka, Kyoto, un ryokan à Hakone et le Fuji. Ensuite l’hiver avec Alexandre et Ossama : le ski à Zaō, les singes des neiges, puis Kanazawa. Enfin Tokyo dès le 25 : trois jours avec Alexandre et Ossama, puis quatre jours à deux pour vraiment profiter de la ville.</p>
 <div class="bar" aria-label="Les nuits">${n.map(([c, k, p], i) => `<span style="flex:${k};background:${COL[p][i % 2]}" title="${esc(c)} · ${k} nuit${k > 1 ? "s" : ""}">${k > 2 ? esc(c) : ""}</span>`).join("")}</div>
 <div class="kv"><div><b>27</b>nuits</div><div><b>${tk}</b>nuits à Tokyo</div><div><b>10</b>nuits à deux d’abord</div></div>
 <details class="fold"><summary><b>Les parcours</b><span>${cur ? "actuel : " + esc(cur.title) : "parcours sur mesure"}</span></summary><div class="fb">${routesBlock()}</div></details>
@@ -178,7 +178,7 @@ const CITIES = [
 	["Biei", "美瑛", 43.50, 142.58, 14], ["Lac Tōya", "洞爺湖", 42.565, 140.82, 10], ["Yamagata", "山形", 38.2487, 140.3275, 5], ["Zaō", "蔵王", 38.165, 140.41, 15], ["Ginzan Onsen", "銀山温泉", 38.57, 140.53, 8], ["Sapporo", "札幌", 43.06, 141.35, 20], ["Otaru", "小樽", 43.19, 141.0, 10],
 	["Chitose", "千歳", 42.78, 141.69, 10], ["Lac Shikotsu", "支笏湖", 42.77, 141.4, 8], ["Asahikawa", "旭川", 43.77, 142.36, 15], ["Sōunkyō", "層雲峡", 43.725, 142.95, 10],
 	["Noboribetsu", "登別", 42.495, 141.145, 8], ["Furano", "富良野", 43.34, 142.38, 10], ["Abashiri", "網走", 44.0, 144.25, 20], ["Kanazawa", "金沢", 36.57, 136.65, 10],
-	["Shirakawa-gō", "白川郷", 36.257, 136.906, 5], ["Takayama", "高山", 36.14, 137.26, 6], ["Nagano", "長野", 36.65, 138.19, 8], ["Shibu Onsen", "渋温泉", 36.733, 138.44, 6],
+	["Shirakawa-gō", "白川郷", 36.257, 136.906, 5], ["Takayama", "高山", 36.14, 137.26, 6], ["Nagano", "長野", 36.65, 138.19, 8], ["Yudanaka", "湯田中", 36.7375, 138.425, 6], ["Kobe", "神戸", 34.695, 135.19, 8],
 	["Nikkō", "日光", 36.75, 139.6, 15], ["Kamakura", "鎌倉", 35.32, 139.55, 6], ["Himeji", "姫路", 34.84, 134.69, 6], ["Hiroshima", "広島", 34.39, 132.46, 8],
 	["Miyajima", "宮島", 34.297, 132.32, 5], ["Kinosaki", "城崎", 35.625, 134.81, 5],
 ];
@@ -553,6 +553,9 @@ const STAY_INFO = {
 	"Ryokan face au Fuji, ex. Shuhokaku Kogetsu (idée)": { zone: "Rive est du lac Kawaguchi", why: "Le Fuji en face de la chambre au-dessus du lac, et Chūreitō à 15 min le lendemain à l’aube.", r: 1800, q: "旅館 ホテル 富士山 見える" },
 	"Cross Hotel Sapporo (idée)": { zone: "Gare de Sapporo – Susukino", why: "Train direct pour Otaru et pour l’aéroport ; Susukino et Nijō à pied le soir.", r: 900 },
 	"Hôtel près de la gare (idée)": { zone: "Gare d’Asahikawa", why: "Bus de Sōunkyō et bus de l’aéroport devant la gare ; ramen d’Asahikawa et Furarito autour.", r: 700 },
+	"Ryokan à Yudanaka, ex. Rakki Onsen (idée)": { zone: "Yudanaka – Shibu Onsen", why: "À 10 min en bus du sentier des singes. À Shibu Onsen, les clients ont en plus la clé des neuf bains du village.", r: 2200, q: "旅館 温泉" },
+	"Hôtel à Hiroshima (idée)": { zone: "Hiroshima, centre", why: "Entre le mémorial et les restaurants ; tram direct pour la gare.", r: 1000 },
+	"Hôtel à Kobe (idée)": { zone: "Kobe Sannomiya", why: "Au milieu des restaurants, à une station de Shin-Kobe et du Shinkansen.", r: 800 },
 	"Hôtel à Shirogane Onsen (idée)": { zone: "Shirogane Onsen, Biei", why: "À côté de la cascade Shirahige, à 3 min de bus de l’étang bleu ; le bus direct pour Asahikawa part du village. Prendre le dîner à l’hôtel.", r: 1500, q: "ホテル 温泉" },
 	"Hôtel avec onsen à Sōunkyō (idée)": { zone: "Village de Sōunkyō", why: "À pied du festival de glace et du téléphérique ; tous les hôtels du village ont un onsen.", r: 700, q: "ホテル 温泉" },
 	"Ryokan avec onsen à Noboribetsu (idée)": { zone: "Noboribetsu Onsen", why: "Dans la rue principale : Jigokudani à pied, l’eau des bains vient du cratère.", r: 800, q: "旅館 ホテル 温泉" },
@@ -679,7 +682,7 @@ function ticketsBlock() {
 <div class="tx-v"><b>Une carte Suica chacun,</b> sur le téléphone (Apple Wallet ou Google Wallet) : métro, trains locaux, bus de ville, aéroports, et même les konbini. Pas de billet à acheter pour tous les trajets marqués « carte Suica ».</div>
 <div class="tx-h">À réserver à l’avance</div>
 <ul class="tx-l">${rows.map((l) => { const b = B(l.L.buy); return `<li><span class="tx-d">${esc(String(l.when).replace(/ janv\.| févr\./, "").replace(/ → .*/, ""))}</span><span class="tx-w"><b>${esc((window.BOOKTITLE || {})[l.a[0] + ">" + l.b[0]] || l.a[0].replace(/^Depuis /, "") + " → " + l.b[0])}</b><small>${esc(l.L.plab ? eurify(l.L.plab) : "≈ " + yenE(l.L.price))}</small></span>${b ? `<a href="${b.url}" target="_blank" rel="noopener">${esc(b.lab.split(" (")[0])} ↗</a>` : ""}</li>`; }).join("")}</ul>
-<div class="tx-t"><b>≈ ${yen(total)} · ≈ ${eur(total)}</b> de transports par personne pour tout le voyage, vols intérieurs et voiture compris (vol aller-retour vers le Japon non compris). Euros à ${EUR_RATE} ¥ pour 1 €. Prix indicatifs, à vérifier.</div>
+<div class="tx-t"><b>≈ ${yen(total)} · ≈ ${eur(total)}</b> de transports par personne pour tout le voyage, trains et voiture compris (vol aller-retour vers le Japon non compris). Euros à ${EUR_RATE} ¥ pour 1 €. Prix indicatifs, à vérifier.</div>
 </div>`;
 }
 
