@@ -568,7 +568,7 @@ const STAY_INFO = {
 	"Hôtel à Abashiri (idée)": { zone: "Abashiri", why: "Près de la gare ou du port, d’où part le brise-glace.", r: 1500 },
 	"Hôtel près d’une ligne directe pour Haneda (idée)": { zone: "Hamamatsuchō – Shinagawa", why: "Monorail ou Keikyū direct pour Haneda : l’avion décolle à 9 h 50.", r: 1800, at: [35.6405, 139.7462] },
 };
-const BOOKED = { "La pension réservée": "La pension de Zaō est déjà réservée.", "Le ryokan réservé": "Le ryokan de Kusatsu est déjà réservé." };
+const BOOKED = { "La pension réservée": "La pension de Zaō est déjà réservée.", "Le ryokan réservé": "Le ryokan de Kusatsu est déjà réservé.", "L’hôtel réservé": "L’hôtel de Kanazawa est déjà réservé." };
 const ymd = (t) => new Date(t).toISOString().slice(0, 10);
 function nightsOf(d) {
 	const a = dayDate(d); if (!a) return [];
