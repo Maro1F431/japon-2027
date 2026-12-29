@@ -120,7 +120,7 @@ window.TRANSPORT = {
   "Ōwakudani>Torii du lac Ashi": ["bus", "Téléphérique Ōwakudani → Tōgendai fermé du 12 janvier au 26 février 2027 : bus de remplacement jusqu’à Tōgendai, puis bateau-pirate ou bus jusqu’à Moto-Hakone (~40 min en tout)", 0, "hakone", "compris dans le Freepass"],
   "Torii du lac Ashi>Ryokan au lac Kawaguchi": ["bus", "Bus Hakone Tozan jusqu’à Gotemba (~40 min), puis bus Fujikyū jusqu’au lac Kawaguchi (~1 h). Peu de bus l’hiver : vérifier les horaires", 2500, null, "~¥2 500 en bus, à bord"],
   "Ryokan au lac>Pagode Chūreitō": ["taxi", "Taxi ~15 min à l’aube, ou train Fujikyū jusqu’à Shimoyoshida puis 10 min à pied et ~400 marches", 1250, "go", "taxi ~¥2 500 à deux"],
-  "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": ["bus", "Bus express Fujikyū / Keiō depuis le lac Kawaguchi jusqu’à Shinjuku, ~2 h, à réserver", 2200, "hwbus"],
+  "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": ["bus", "Bus express depuis la gare de Kawaguchiko vers ~10 h 30, ~2 h, à réserver (le reste : retour de la pagode et bagages)", 2200, "hwbus"],
   "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": ["shinkansen", "Shinkansen Tsubasa, direct Tokyo → Yamagata, ~2 h 45, places réservées obligatoires", 11500, "jreast"],
   "Gare de Yamagata>Zaō Onsen": ["car", "Voiture de location, ~40 min de montée depuis la gare de Yamagata. Demander les pneus neige et vérifier l’heure de fermeture de l’agence. Permis français : traduction japonaise officielle (JAF) obligatoire", 11000, "car", "~¥11 000 chacun, à vérifier : location du 16 au 20 et essence, divisées par 4"],
   "Zaō Onsen>Gare de Yamagata": ["car", "En voiture, ~40 min ; faire le plein et rendre la voiture à la gare"],
