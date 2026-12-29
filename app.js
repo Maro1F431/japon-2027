@@ -14,7 +14,7 @@ const mobile = () => matchMedia("(max-width:900px)").matches;
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("jp27:" + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem("jp27:" + k, JSON.stringify(v)); } catch {} } };
 const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
-const DEF = { onsen: "hakone", hok: "nobo", fin: "tokyo" };
+const DEF = { onsen: "hakone", fin: "tokyo" };
 let ch = { ...DEF }, favs = {}, hotels = {}, alts = {}, edits = {}; // edits: { dayId: { add: [place], remove: [stop name] } }
 const altOn = (a) => a.kind === "add" && alts[a.id] && (!a.only || Object.entries(a.only).every(([k, v]) => ch[k] === v));
 function withAlts(d, e) {
@@ -57,7 +57,8 @@ function withAlts(d, e) {
 			}
 		}
 	}
-	return { ...e, pts, route, slots };
+	if (add.some((a) => a.fill)) slots = slots.map(([l, st]) => [l, l === "La journée" ? st.filter(([i]) => i != null) : st]).filter(([, st]) => st.length); // the option takes the free time
+	return { ...e, pts, route, slots, start: add.find((a) => a.start)?.start };
 }
 // Our own changes to a day: places added after a stop (or at the end of the day), stops removed.
 function dropStops(pts, route, slots, names) {
@@ -133,17 +134,17 @@ const AROUND_C = { food: "var(--food)", temple: "var(--temple)", shop: "var(--sh
 const feed = $("feed"), strip = $("strip");
 const PART = {
 	1: ["Partie 1 · à deux", "Mathilde découvre le Japon", "Du 6 au 16 janvier : Tokyo, Osaka, Kyoto, Hakone, le Fuji."],
-	2: ["Partie 2 · à quatre", "Le nord, avec Alexandre et Ossama", "Du 16 au 28 janvier : ski à Zaō, puis Hokkaido."],
-	3: ["Partie 3", "Retour à Tokyo, puis à deux", "Du 28 janvier au 2 février : un dernier soir à quatre, puis une échappée à deux."],
+	2: ["Partie 2 · à quatre", "Le nord, avec Alexandre et Ossama", "Du 16 au 26 janvier : ski à Zaō, puis Hokkaido."],
+	3: ["Partie 3", "Retour à Tokyo, puis à deux", "Du 26 janvier au 2 février : deux jours avec Alexandre et Ossama, puis quatre jours à deux."],
 };
-const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 3, 2], ["Tokyo", 1, 2], ["Sapporo", 2, 2], ["Asahikawa", 1, 2], ["Sōunkyō", 2, 2], [ch.hok == "nobo" ? "Noboribetsu" : ch.hok == "furano" ? "Furano" : ch.hok == "abashiri" ? "Abashiri" : "Sapporo", 3, 2], ["Tokyo", 1, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "nagano" ? "Nagano · Kanazawa" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
+const NIGHTS = () => [["Tokyo", 1, 1], ["Osaka", 3, 1], ["Kyoto", 4, 1], [ch.onsen == "kinosaki" ? "Kinosaki" : "Hakone", 1, 1], ["Fuji", 1, 1], ["Zaō", 3, 2], ["Tokyo", 1, 2], ["Sapporo", 3, 2], ["Sōunkyō", 1, 2], ["Asahikawa", 2, 2], ["Tokyo", 3, 3], [ch.fin == "kanazawa" ? "Kanazawa" : ch.fin == "nagano" ? "Nagano · Kanazawa" : ch.fin == "nikko" ? "Nikkō" : "Tokyo à deux", 3, 3], ["Tokyo", 1, 3]];
 const COL = { 1: ["#1f5f4e", "#164637"], 2: ["#6fa592", "#4c8a77"], 3: ["#5a5f68", "#1d222a"] };
 
 function intro() {
 	const n = NIGHTS(), tk = n.filter((x) => x[0].startsWith("Tokyo")).reduce((a, x) => a + x[1], 0);
 	const cur = ROUTES.find(routeIs);
 	return `<div class="dside"><figure class="ph hero"><img src="${IMG("kinkaku")}" alt="Le Pavillon d’or sous la neige"><figcaption>Kinkaku-ji, Kyoto, un matin de neige</figcaption><div class="hov"><p class="kick">Vue d’ensemble · 6 janv. → 2 févr. 2027 · 27 nuits</p><h2 class="cities">Trois voyages en un</h2></div></figure>
-<p class="lead open">D’abord 10 nuits à deux pour que Mathilde découvre le Japon : une nuit à Tokyo, puis Osaka, Kyoto, un ryokan à Hakone et le Fuji. Ensuite l’hiver du nord avec Alexandre et Ossama : Zaō en voiture, puis Hokkaido en avion. Enfin Tokyo : un dernier soir à quatre, puis quatre jours à deux pour vraiment profiter de la ville.</p>
+<p class="lead open">D’abord 10 nuits à deux pour que Mathilde découvre le Japon : une nuit à Tokyo, puis Osaka, Kyoto, un ryokan à Hakone et le Fuji. Ensuite l’hiver du nord avec Alexandre et Ossama : Zaō en Shinkansen, puis Hokkaido en avion. Enfin Tokyo dès le 26 : deux jours avec Alexandre et Ossama, puis quatre jours à deux pour vraiment profiter de la ville.</p>
 <div class="bar" aria-label="Les nuits">${n.map(([c, k, p], i) => `<span style="flex:${k};background:${COL[p][i % 2]}" title="${esc(c)} · ${k} nuit${k > 1 ? "s" : ""}">${k > 2 ? esc(c) : ""}</span>`).join("")}</div>
 <div class="kv"><div><b>27</b>nuits</div><div><b>${tk}</b>nuits à Tokyo</div><div><b>10</b>nuits à deux d’abord</div></div>
 <details class="fold"><summary><b>Les parcours</b><span>${cur ? "actuel : " + esc(cur.title) : "parcours sur mesure"}</span></summary><div class="fb">${routesBlock()}</div></details>
@@ -174,7 +175,7 @@ function dayIndex() {
 const CITIES = [
 	["Tokyo", "東京", 35.68, 139.76, 30], ["Osaka", "大阪", 34.69, 135.5, 20], ["Kyoto", "京都", 35.01, 135.76, 15], ["Nara", "奈良", 34.685, 135.83, 10],
 	["Hakone", "箱根", 35.233, 139.05, 12], ["Odawara", "小田原", 35.256, 139.155, 5], ["Kawaguchiko", "河口湖", 35.51, 138.76, 8], ["Fujiyoshida", "富士吉田", 35.49, 138.8, 4],
-	["Zaō", "蔵王", 38.165, 140.41, 15], ["Ginzan Onsen", "銀山温泉", 38.57, 140.53, 8], ["Sapporo", "札幌", 43.06, 141.35, 20], ["Otaru", "小樽", 43.19, 141.0, 10],
+	["Lac Tōya", "洞爺湖", 42.565, 140.82, 10], ["Yamagata", "山形", 38.2487, 140.3275, 5], ["Zaō", "蔵王", 38.165, 140.41, 15], ["Ginzan Onsen", "銀山温泉", 38.57, 140.53, 8], ["Sapporo", "札幌", 43.06, 141.35, 20], ["Otaru", "小樽", 43.19, 141.0, 10],
 	["Chitose", "千歳", 42.78, 141.69, 10], ["Lac Shikotsu", "支笏湖", 42.77, 141.4, 8], ["Asahikawa", "旭川", 43.77, 142.36, 15], ["Sōunkyō", "層雲峡", 43.725, 142.95, 10],
 	["Noboribetsu", "登別", 42.495, 141.145, 8], ["Furano", "富良野", 43.34, 142.38, 10], ["Abashiri", "網走", 44.0, 144.25, 20], ["Kanazawa", "金沢", 36.57, 136.65, 10],
 	["Shirakawa-gō", "白川郷", 36.257, 136.906, 5], ["Takayama", "高山", 36.14, 137.26, 6], ["Nagano", "長野", 36.65, 138.19, 8], ["Shibu Onsen", "渋温泉", 36.733, 138.44, 6],
@@ -207,7 +208,7 @@ const dayLike = (l) => /^(Lun|Mar|Mer|Jeu|Ven|Sam|Dim)\./.test(l);
 function legOf(a, b) { if (!a || !b || a === b) return 0; return TM.leg[a[0] + ">" + b[0]] ?? Math.round(legMin(a, b)); }
 function durOf(p, txt) {
 	if (!p) return 0;
-	if (p[3] === "t" || p[3] === "o") return /Gare|Haneda|Chitose|Aéroport/.test(p[0]) ? 10 : 0;
+	if (p[3] === "t" || p[3] === "o") return TM.dur[p[0]] ?? (/Gare|Haneda|Chitose|Aéroport/.test(p[0]) ? 10 : 0);
 	if (p[3] === "h") return /dîner|kaiseki|bain|onsen|soirée|izakaya|resto/i.test(txt || "") ? 90 : 20;
 	return TM.dur[p[0]] ?? 60;
 }
@@ -219,7 +220,7 @@ function schedule(d, e) {
 	const R = (e.route || []).filter((i, k, r) => i !== r[k - 1]);
 	const hotel = e.pts.findIndex((p) => p[3] === "h");
 	const firstDay = (d.date.match(/\d+/) || [""])[0];
-	let time = hm2m(TM.start[d.id] || "09:00"), cur = 0, prev = R.length ? R[0] : null;
+	let time = hm2m(e.start || TM.start[d.id] || "09:00"), cur = 0, prev = R.length ? R[0] : null;
 	const seen = new Map();
 	let segs = [];
 	const advanceTo = (i) => {
@@ -444,7 +445,7 @@ function playVideo(id) {
 }
 // ---- locals' picks (scripts/local-src.mjs → data/local.js, verified on Google)
 const KIND = { food: ["食", "Manger", "var(--food)"], drink: ["酒", "Boire", "var(--bar)"], cafe: ["珈", "Café", "var(--cafe)"], sweet: ["甘", "Douceur", "var(--temple)"], bath: ["湯", "Bain", "var(--onsen)"], shop: ["店", "Boutique", "var(--shop)"] };
-const LOCAL_OPT = { d9: "hakone", d16b: "nobo", d18: "kanazawa" }; // fork days: the picks belong to one option ("d18:tokyo" for another)
+const LOCAL_OPT = { d9: "hakone", d18: "kanazawa", d18b: "kanazawa" }; // fork days: the picks belong to one option ("d18:tokyo" for another)
 const localsOf = (d) => (!d.fork ? LOCAL[d.id] || [] : LOCAL[`${d.id}:${ch[d.fork]}`] || (ch[d.fork] === LOCAL_OPT[d.id] ? LOCAL[d.id] || [] : []));
 // ---------------------------------------------------------------- alternatives: branches on the map, a sheet, add/remove, ready-made routes
 const altDay = (a) => D.find((d) => d.id === a.day);
@@ -551,13 +552,13 @@ const STAY_INFO = {
 	"Ryokan à Kinosaki (idée)": { zone: "Kinosaki Onsen", why: "Dans le village : on fait la tournée des sept bains à pied, en yukata.", r: 900, q: "旅館" },
 	"Ryokan face au Fuji, ex. Shuhokaku Kogetsu (idée)": { zone: "Rive est du lac Kawaguchi", why: "Le Fuji en face de la chambre au-dessus du lac, et Chūreitō à 15 min le lendemain à l’aube.", r: 1800, q: "旅館 ホテル 富士山 見える" },
 	"Cross Hotel Sapporo (idée)": { zone: "Gare de Sapporo – Susukino", why: "Train direct pour Otaru et pour l’aéroport ; Susukino et Nijō à pied le soir.", r: 900 },
-	"Hôtel près de la gare (idée)": { zone: "Gare d’Asahikawa", why: "Bus pour le zoo et pour Sōunkyō devant la gare ; ramen d’Asahikawa autour.", r: 700 },
+	"Hôtel près de la gare (idée)": { zone: "Gare d’Asahikawa", why: "Bus de Sōunkyō et bus de l’aéroport devant la gare ; ramen d’Asahikawa et Furarito autour.", r: 700 },
 	"Hôtel avec onsen à Sōunkyō (idée)": { zone: "Village de Sōunkyō", why: "À pied du festival de glace et du téléphérique ; tous les hôtels du village ont un onsen.", r: 700, q: "ホテル 温泉" },
-	"Ryokan avec onsen à Noboribetsu (idée)": { zone: "Noboribetsu Onsen", why: "Dans la rue principale : Jigokudani à pied, l’eau des bains vient du cratère.", r: 800, q: "旅館 ホテル 温泉", nights: 2 },
-	"Hôtel au pied des pistes (idée)": { zone: "Furano, au pied des pistes", why: "Skis aux pieds ou presque ; la ville et ses restaurants à quelques minutes.", r: 2000, nights: 2 },
+	"Ryokan avec onsen à Noboribetsu (idée)": { zone: "Noboribetsu Onsen", why: "Dans la rue principale : Jigokudani à pied, l’eau des bains vient du cratère.", r: 800, q: "旅館 ホテル 温泉" },
+	"Hôtel au pied des pistes (idée)": { zone: "Furano, au pied des pistes", why: "Skis aux pieds ou presque ; la ville et ses restaurants à quelques minutes.", r: 2000 },
 	"Hôtel près de la gare de Kanazawa (idée)": { zone: "Gare de Kanazawa – Ōmichō", why: "Le Shinkansen à la porte, le marché à 10 min, et les bus pour Shirakawa-gō partent de la gare.", r: 900, at: [36.5755, 136.652] },
 	"Ryokan avec onsen à Nikkō (idée)": { zone: "Nikkō", why: "Près des sanctuaires et du bus pour la cascade de Kegon.", r: 1500, q: "旅館 ホテル" },
-	"Ryokan à Shibu Onsen, puis Kanazawa (idée)": { zone: "Shibu Onsen", why: "Le village des neuf bains, à 15 min en bus des singes de Jigokudani. Puis 2 nuits à Kanazawa (chercher ensuite près de la gare).", r: 700, q: "旅館", nights: 1 },
+	"Ryokan à Shibu Onsen (idée)": { zone: "Shibu Onsen", why: "Le village des neuf bains, à 15 min en bus des singes de Jigokudani.", r: 700, q: "旅館" },
 	"Hôtel à deux, Ginza (idée)": { zone: "Ginza – Higashi-Ginza", why: "Au centre pour les quatre jours : Tsukiji et Yūrakuchō à pied, métro direct pour Ueno et Omotesandō, et la ligne Asakusa va direct à Haneda le 2 au matin. Ou chez Alexandre.", r: 900 },
 	"Hôtel à Abashiri (idée)": { zone: "Abashiri", why: "Près de la gare ou du port, d’où part le brise-glace.", r: 1500 },
 	"Hôtel près d’une ligne directe pour Haneda (idée)": { zone: "Hamamatsuchō – Shinagawa", why: "Monorail ou Keikyū direct pour Haneda : l’avion décolle à 9 h 50.", r: 1800, at: [35.6405, 139.7462] },
@@ -663,7 +664,7 @@ function allLegs() {
 	}
 	return out;
 }
-const RESERVE = new Set(["smartex", "jreast", "jrwest", "jrhok", "hakone", "hwbus", "nohi", "tobu", "car", "flights"]);
+const RESERVE = new Set(["klook", "smartex", "jreast", "jrwest", "jrhok", "hakone", "hwbus", "nohi", "tobu", "car", "flights"]);
 function ticketsBlock() {
 	const legs = allLegs();
 	const total = legs.reduce((s, l) => s + (l.L.price || 0), 0);
