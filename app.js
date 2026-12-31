@@ -699,7 +699,7 @@ function allLegs() {
 	}
 	return out;
 }
-const RESERVE = new Set(["klook", "smartex", "jreast", "jrwest", "jrhok", "hakone", "hwbus", "nohi", "tobu", "car", "flights"]);
+const RESERVE = new Set(["klook", "mishima", "smartex", "jreast", "jrwest", "jrhok", "hakone", "hwbus", "nohi", "tobu", "car", "flights"]);
 function ticketsBlock() {
 	const legs = allLegs();
 	const total = legs.reduce((s, l) => s + (l.L.price || 0), 0);

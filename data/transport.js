@@ -14,11 +14,13 @@ window.BUY = {
   tobu: ["Tōbu Railway", "https://www.tobu.co.jp/en/"],
   car: ["Toyota Rent a Car", "https://rent.toyota.co.jp/eng/"],
   go: ["GO (taxi)", "https://go.goinc.jp/"],
+  mishima: ["Mishima – Kawaguchiko Liner", "https://www.fujikyucitybus.com/"],
   klook: ["Klook", "https://www.klook.com/fr/activity/189227-jozankei-lake-toya-noboribetsu-day-tour-volcano-lake-onsen/"],
   flights: ["Google Flights", ""],
 };
 // Names of the tickets to book, for the list on the overview.
 window.BOOKTITLE = {
+  "Gare de Mishima>Ryokan au lac Kawaguchi": "Bus express Mishima → Kawaguchiko",
   "Cross Hotel Sapporo>Colline du Bouddha": "Excursion lac Tōya et motoneige, depuis Sapporo",
   "Gare de Tokyo>Le Fuji, côté E": "Shinkansen Nozomi Tokyo → Shin-Ōsaka (places E)",
   "Cross Hotel Osaka>Château de Himeji": "Shinkansen Shin-Ōsaka ⇄ Himeji",
@@ -120,7 +122,9 @@ window.TRANSPORT = {
   "Gare de Kyoto>Kinosaki Onsen": ["train", "Express limité « Kinosaki » (JR San’in), Kyoto → Kinosaki Onsen, ~2 h 20", 5000, "jrwest"],
   "Ryokan de Hakone>Ōwakudani": ["ropeway", "Train de montagne jusqu’à Gōra, funiculaire jusqu’à Sōunzan, téléphérique jusqu’à Ōwakudani, ~45 min", 0, "hakone", "compris dans le Freepass"],
   "Ōwakudani>Torii du lac Ashi": ["bus", "Téléphérique Ōwakudani → Tōgendai fermé du 12 janvier au 26 février 2027 : bus de remplacement jusqu’à Tōgendai, puis bateau-pirate ou bus jusqu’à Moto-Hakone (~40 min en tout)", 0, "hakone", "compris dans le Freepass"],
-  "Torii du lac Ashi>Ryokan au lac Kawaguchi": ["bus", "Bus Hakone Tozan jusqu’à Gotemba (~40 min), puis bus Fujikyū jusqu’au lac Kawaguchi (~1 h). Peu de bus l’hiver : vérifier les horaires", 2500, null, "~¥2 500 en bus, à bord"],
+  "Ryokan de Hakone>Torii du lac Ashi": ["bus", "Bus Hakone Tozan ligne H, direct de Miyanoshita à Moto-Hakone-kō, 25 à 40 min, plusieurs par heure ; le torii est à ~10 min à pied", 0, "hakone", "compris dans le Freepass (sinon ~¥850)"],
+  "Torii du lac Ashi>Gare de Mishima": ["bus", "Bus Tokai direct, Moto-Hakone-kō → Mishima, 53 min : départs à 25 de chaque heure (11 h 25, 12 h 25, 13 h 25…)", 1470, "suica", "¥1 470, Suica acceptée"],
+  "Gare de Mishima>Ryokan au lac Kawaguchi": ["bus", "Bus express, direct (« Mishima – Kawaguchiko Liner »), 1 h 30 : 13 h 20, 13 h 50, 14 h 20… ; puis taxi ou navette du ryokan depuis la gare de Kawaguchiko", 2500, "mishima", "~¥2 500 en ligne (¥2 700 sinon), à réserver"],
   "Ryokan au lac>Pagode Chūreitō": ["taxi", "Taxi ~15 min à l’aube, ou train Fujikyū jusqu’à Shimoyoshida puis 10 min à pied et ~400 marches", 1250, "go", "taxi ~¥2 500 à deux"],
   "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": ["bus", "Bus express depuis la gare de Kawaguchiko vers ~10 h 30, ~2 h, à réserver (le reste : retour de la pagode et bagages)", 2200, "hwbus"],
   "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": ["shinkansen", "Shinkansen Tsubasa, direct Tokyo → Yamagata, ~2 h 45, places réservées obligatoires", 11500, "jreast"],
@@ -284,7 +288,6 @@ window.VIA = {
   "Gare de Kanazawa>Chez Alexandre": [[137.2131,36.7019],[138.248,37.0814],[138.1886,36.6431],[138.2495,36.397],[138.6368,36.3432],[139.0125,36.3224],[139.6243,35.9064]],
   "Gare de Kanazawa>Hôtel à deux, Ginza (idée)": [[137.2131,36.7019],[138.248,37.0814],[138.1886,36.6431],[138.2495,36.397],[138.6368,36.3432],[139.0125,36.3224],[139.6243,35.9064]],
   "Gare de Naganohara-Kusatsuguchi>Chez Alexandre": [[138.8507,36.5856],[139.0078,36.4901],[139.0125,36.3224],[139.6243,35.9064]],
-  "Torii du lac Ashi>Ryokan au lac Kawaguchi": [[138.9336,35.2998]],
   "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": [[138.9426,35.6133]],
   "Depuis chez Alexandre>Gare de Hiroshima": [[139.1567,35.2558],[139.0778,35.1036],[138.6634,35.1421],[138.3892,34.9718],[137.7342,34.7038],[137.3818,34.7629],[136.8818,35.1706],[136.6857,35.3157],[136.29,35.3148],[135.7588,34.9853],[135.4981,34.7329],[133.9256,34.6662]],
   "Hôtel à Hiroshima>Château de Himeji": [[133.9256,34.6662]],

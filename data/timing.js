@@ -2,7 +2,7 @@
 // and the fixed moments (opening, sunset, events). Durations in minutes, door to door, from known schedules (≈).
 // Short legs inside a city are estimated from the distance (walk, metro). See schedule() in app.js.
 window.TIMING = {
-  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "11:00", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:00", d10: "10:15", d11: "08:15", d12: "09:30", d12b: "09:30", d13: "09:30", d14: "10:00", d14b: "10:30", d15: "09:00", d16: "10:00", d16n: "10:30", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
+  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "11:00", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:00", d10: "10:00", d11: "08:15", d12: "09:30", d12b: "09:30", d13: "09:30", d14: "10:00", d14b: "10:30", d15: "09:00", d16: "10:00", d16n: "10:30", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
   // earliest time for a place (it opens then, or it's the right moment)
   at: { "Shikisai-no-oka, les collines de Biei": "13:00", "Cascade Shirahige": "17:55", "Étang bleu": "17:00", "Musée de la bière Sapporo": "14:00", "Kinkaku-ji": "10:30", "Umeda Sky Building": "16:15", "Imamiya Ebisu": "18:30", "Sanctuaire Yasaka": "18:30", "Pontochō": "20:00", "Shibuya Sky": "16:00", "Omoide Yokochō": "19:00", "Festival de glace": "19:30", "Shirakawa-gō": "16:30", "Ura-Namba": "19:30", "Dōtonbori": "18:30", "Hōzenji Yokochō": "20:30", "Zoo d’Asahiyama": "13:00", "Ryōgoku Kokugikan": "14:00", "Ginzan Onsen": "17:00", "Festival de glace du lac Shikotsu": "17:00", "Les monstres de neige": "16:00", "Akihabara": "16:30", "Gādo-shita d’Yūrakuchō": "19:30", "Marché extérieur de Tsukiji": "10:30", "teamLab Planets": "15:30", "Tsukishima, rue du monja": "19:00", "Tour de Tokyo": "21:00", "Jardin du musée Nezu": "11:00", "Sangenjaya, Sankaku Chitai": "19:30", "Fushimi Inari": "16:00", "Mont Moiwa": "16:30", "Susukino": "19:00", "Kiyamachi": "20:00", "Furarito": "20:00", "Kurama-dera": "13:30", "Canal d’Otaru": "13:30", "Marché Kuromon": "11:00" },
   // a moment of the day: not before
@@ -17,7 +17,7 @@ window.TIMING = {
     "Château d’Osaka": 90, "Marché Kuromon": 75, "Umeda Sky Building": 75, "Ura-Namba": 120, "Parc aux daims": 60, "Tōdai-ji": 60,
     "Imamiya Ebisu": 60, "Shinsekai": 90, "Marché Nishiki": 90, "Sanctuaire Yasaka": 30, "Hanamikōji": 60, "Fushimi Inari": 120,
     "Kiyomizu-dera": 75, "Sannenzaka": 60, "Pontochō": 120, "Kinkaku-ji": 60, "Bambouseraie": 45, "Pont Togetsukyō": 45,
-    "Kurama-dera": 60, "Kibune": 60, "Ginkaku-ji": 60, "Chemin du Philosophe": 45, "Ōwakudani": 60, "Torii du lac Ashi": 45,
+    "Kurama-dera": 60, "Kibune": 60, "Ginkaku-ji": 60, "Chemin du Philosophe": 45, "Ōwakudani": 60, "Torii du lac Ashi": 80, "Gare de Mishima": 32,
     "Pagode Chūreitō": 60, "Les monstres de neige": 120, "Les pistes": 300, "Marché de Nijō": 60, "Susukino": 120, "Canal d’Otaru": 240,
     "Mont Moiwa": 75, "Zoo d’Asahiyama": 180, "Un ramen d’Asahikawa": 45, "Festival de glace": 90, "Téléphérique du Kurodake": 210,
     "Cascades Ginga et Ryūsei": 60, "Jigokudani": 60, "Pistes de Furano": 300, "Ski à Teine": 300, "Musée de la bière Sapporo": 90, "Meiji-jingū": 60, "Shibuya Sky": 75,
@@ -36,7 +36,7 @@ window.TIMING = {
     "Cross Hotel Osaka>Parc aux daims": 50, "Tōdai-ji>Imamiya Ebisu": 60, "Depuis Cross Hotel Osaka>Gare Karasuma": 60,
     "Pont Togetsukyō>Mitsui Garden Shijō": 35, "Mitsui Garden Shijō>Kurama-dera": 55, "Kurama-dera>Kibune": 70, "Kibune>Ginkaku-ji": 60,
     "Gare de Kyoto>Odawara": 125, "Mitsui Garden Shijō>Gare de Kyoto": 20, "Odawara>Hakone-Yumoto": 20, "Hakone-Yumoto>Ryokan à Miyanoshita": 30, "Gare de Kyoto>Kinosaki Onsen": 145,
-    "Ryokan de Hakone>Ōwakudani": 40, "Torii du lac Ashi>Ryokan au lac Kawaguchi": 130, "Ryokan au lac>Pagode Chūreitō": 20,
+    "Ryokan de Hakone>Ōwakudani": 40, "Ryokan de Hakone>Torii du lac Ashi": 45, "Ōwakudani>Torii du lac Ashi": 60, "Torii du lac Ashi>Gare de Mishima": 73, "Gare de Mishima>Ryokan au lac Kawaguchi": 100, "Ryokan au lac>Pagode Chūreitō": 20,
     "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": 180, "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": 165, "Gare de Yamagata>Zaō Onsen": 40,
     "Zaō Onsen>Gare de Yamagata": 40, "Gare de Yamagata>Tokyo": 165, "Tokyo>Haneda": 40, "Haneda>New Chitose": 150, "New Chitose>Sapporo": 40,
     "Cross Hotel Sapporo>Canal d’Otaru": 50, "Marché de Nijō>Canal d’Otaru": 60, "Susukino>Mont Moiwa": 40, "Mont Moiwa>Cross Hotel Sapporo": 35, "Canal d’Otaru>Cross Hotel Sapporo": 50, "Gare de Sapporo>Gare d’Asahikawa": 85,
