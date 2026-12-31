@@ -26,7 +26,7 @@ window.BOOKTITLE = {
   "Torii de Miyajima>Mitsui Garden Shijō": "Shinkansen Hiroshima → Kyoto",
   "Gare de Kyoto>Odawara": "Shinkansen Hikari Kyoto → Odawara",
   "Gare de Kyoto>Kinosaki Onsen": "Express Kyoto → Kinosaki Onsen",
-  "Odawara>Ryokan à Miyanoshita": "Hakone Freepass (2 jours, au départ d’Odawara)",
+  "Odawara>Hakone-Yumoto": "Hakone Freepass (2 jours, au départ d’Odawara)",
   "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": "Bus Kawaguchiko → Shinjuku",
   "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": "Shinkansen Tsubasa Tokyo → Yamagata",
   "Gare de Yamagata>Zaō Onsen": "Voiture de location à Yamagata, 16 → 20 (pneus neige)",
@@ -114,7 +114,9 @@ window.TRANSPORT = {
   "Mémorial de la paix>Torii de Miyajima": ["boat", "Bateau direct depuis le parc (« World Heritage Sea Route »), ~45 min ; ou tram + JR Sanyō jusqu’à Miyajimaguchi, puis ferry JR, 10 min", 2200, null, "~¥2 200 le bateau, au guichet"],
   "Torii de Miyajima>Mitsui Garden Shijō": ["shinkansen", "Ferry jusqu’à Miyajimaguchi, JR Sanyō jusqu’à Hiroshima (27 min), Shinkansen jusqu’à Kyoto (1 h 40), métro 1 arrêt", 11500, "smartex"],
   "Gare de Kyoto>Odawara": ["shinkansen", "Shinkansen Tōkaidō Hikari, Kyoto → Odawara, ~2 h (les Nozomi ne s’arrêtent pas à Odawara)", 12000, "smartex"],
-  "Odawara>Ryokan à Miyanoshita": ["train", "Hakone Tozan : train jusqu’à Hakone-Yumoto (15 min), puis le train de montagne jusqu’à Miyanoshita (~25 min). Le Hakone Free Pass couvre tout", 5000, "hakone", "Hakone Freepass 2 jours ~¥5 000 (trains, funiculaire, téléphérique, bateau, bus)"],
+  "Mitsui Garden Shijō>Gare de Kyoto": ["metro", "Métro Karasuma (K), Shijō → Kyoto, 4 min, plus la marche ; ou taxi avec les valises", 220, "suica"],
+  "Odawara>Hakone-Yumoto": ["train", "Train Hakone Tozan, Odawara → Hakone-Yumoto, ~15 min", 5000, "hakone", "Hakone Freepass 2 jours ~¥5 000 (trains, funiculaire, téléphérique, bateau, bus)"],
+  "Hakone-Yumoto>Ryokan à Miyanoshita": ["train", "Train de montagne Hakone Tozan, Hakone-Yumoto → Miyanoshita, ~25 min, puis quelques minutes à pied ou la navette du ryokan", 0, "hakone", "compris dans le Freepass"],
   "Gare de Kyoto>Kinosaki Onsen": ["train", "Express limité « Kinosaki » (JR San’in), Kyoto → Kinosaki Onsen, ~2 h 20", 5000, "jrwest"],
   "Ryokan de Hakone>Ōwakudani": ["ropeway", "Train de montagne jusqu’à Gōra, funiculaire jusqu’à Sōunzan, téléphérique jusqu’à Ōwakudani, ~45 min", 0, "hakone", "compris dans le Freepass"],
   "Ōwakudani>Torii du lac Ashi": ["bus", "Téléphérique Ōwakudani → Tōgendai fermé du 12 janvier au 26 février 2027 : bus de remplacement jusqu’à Tōgendai, puis bateau-pirate ou bus jusqu’à Moto-Hakone (~40 min en tout)", 0, "hakone", "compris dans le Freepass"],
@@ -265,4 +267,26 @@ window.TRANSPORT = {
   "Chez Alexandre>Haneda": ["train", "Ligne Asakusa / Keikyū direct (depuis Higashi-Ginza ou Shimbashi) ou monorail depuis Hamamatsuchō, ~30 min ; être à l’aéroport 2 h avant le vol de 9 h 50", 500, "suica"],
   "Chez Alexandre>Grand Bouddha de Kamakura": ["train", "JR Yokosuka line jusqu’à Kamakura (~1 h), puis Enoden jusqu’à Hase"],
   "Grand Bouddha de Kamakura>Chez Alexandre": ["train", "Enoden jusqu’à Kamakura, puis JR Yokosuka line, ~1 h"]
+};
+
+// Points a long leg really goes through (stations, [lng, lat]), so that the map draws the line and not a straight stroke.
+window.VIA = {
+  "Gare de Kyoto>Odawara": [[136.29,35.3148],[136.6857,35.3157],[136.8818,35.1706],[137.3818,34.7629],[137.7342,34.7038],[138.3892,34.9718],[138.6634,35.1421],[139.0778,35.1036]],
+  "Le Fuji, côté E>Shin-Ōsaka": [[138.3892,34.9718],[137.7342,34.7038],[137.3818,34.7629],[136.8818,35.1706],[136.6857,35.3157],[136.29,35.3148],[135.7588,34.9853]],
+  "Gare de Tokyo>Le Fuji, côté E": [[139.1567,35.2558]],
+  "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": [[139.6243,35.9064],[139.8979,36.5595],[140.4587,37.7551],[140.1281,37.9096]],
+  "Gare de Yamagata>Tokyo": [[140.1281,37.9096],[140.4587,37.7551],[139.8979,36.5595],[139.6243,35.9064]],
+  "Tokyo>Gare de Nagano": [[139.6243,35.9064],[139.0125,36.3224],[138.6368,36.3432],[138.2495,36.397]],
+  "Depuis chez Alexandre>Gare de Kanazawa": [[139.6243,35.9064],[139.0125,36.3224],[138.6368,36.3432],[138.2495,36.397],[138.1886,36.6431],[138.248,37.0814],[137.2131,36.7019]],
+  "Gare de Nagano>Gare de Kanazawa": [[138.248,37.0814],[137.2131,36.7019]],
+  "Ryokan à Shibu Onsen>Gare de Kanazawa": [[138.3695,36.7419],[138.1886,36.6431],[138.248,37.0814],[137.2131,36.7019]],
+  "Gare de Kanazawa>Gare de Karuizawa": [[137.2131,36.7019],[138.248,37.0814],[138.1886,36.6431],[138.2495,36.397]],
+  "Gare de Kanazawa>Chez Alexandre": [[137.2131,36.7019],[138.248,37.0814],[138.1886,36.6431],[138.2495,36.397],[138.6368,36.3432],[139.0125,36.3224],[139.6243,35.9064]],
+  "Gare de Kanazawa>Hôtel à deux, Ginza (idée)": [[137.2131,36.7019],[138.248,37.0814],[138.1886,36.6431],[138.2495,36.397],[138.6368,36.3432],[139.0125,36.3224],[139.6243,35.9064]],
+  "Gare de Naganohara-Kusatsuguchi>Chez Alexandre": [[138.8507,36.5856],[139.0078,36.4901],[139.0125,36.3224],[139.6243,35.9064]],
+  "Torii du lac Ashi>Ryokan au lac Kawaguchi": [[138.9336,35.2998]],
+  "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": [[138.9426,35.6133]],
+  "Depuis chez Alexandre>Gare de Hiroshima": [[139.1567,35.2558],[139.0778,35.1036],[138.6634,35.1421],[138.3892,34.9718],[137.7342,34.7038],[137.3818,34.7629],[136.8818,35.1706],[136.6857,35.3157],[136.29,35.3148],[135.7588,34.9853],[135.4981,34.7329],[133.9256,34.6662]],
+  "Hôtel à Hiroshima>Château de Himeji": [[133.9256,34.6662]],
+  "Kitano, les maisons étrangères>Hôtel à deux, Ginza (idée)": [[135.4981,34.7329],[135.7588,34.9853],[136.29,35.3148],[136.6857,35.3157],[136.8818,35.1706],[137.3818,34.7629],[137.7342,34.7038],[138.3892,34.9718],[138.6634,35.1421],[139.0778,35.1036],[139.1567,35.2558]],
 };

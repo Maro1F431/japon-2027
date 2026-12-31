@@ -243,13 +243,14 @@ function schedule(d, e) {
 			const p = i != null ? e.pts[i] : null; if (!p) return;
 			if (seen.has(i) && p[3] === "s") { out[si + ":" + k] = { ...seen.get(i), again: true }; return; }
 			segs = [];
-			const travel = prev === i ? 0 : advanceTo(i);
+			const dep = time, travel = prev === i ? 0 : advanceTo(i);
 			time += travel;
+			const arr = time;
 			const activity = (p[3] === "s" && (TM.dur[p[0]] ?? 60) > 0) || (p[3] === "h" && durOf(p, txt) > 20);
 			if (activity && k === 0 && si > 0 && TM.slots[lab]) time = Math.max(time, hm2m(TM.slots[lab])); // the first moment starts when the day starts
 			if (activity && TM.at[p[0]]) time = Math.max(time, hm2m(TM.at[p[0]]));
 			const dur = durOf(p, txt);
-			const t = { start: time, end: time + dur, dur, travel, segs, multi: dayLike(lab) && lab.includes("–") };
+			const t = { start: time, end: time + dur, dur, travel, dep, arr, segs, multi: dayLike(lab) && lab.includes("–") };
 			out[si + ":" + k] = t; seen.set(i, t);
 			time += dur; prev = i;
 		});
@@ -295,8 +296,19 @@ function legName(L) {
 	const c = (kind && ok.find((x) => kind.test(x))) || ok[0]; // the part that names the vehicle of the leg's icon
 	return c ? c[0].toUpperCase() + c.slice(1) : MODE_LAB[L.mode] || "Trajet";
 }
+// A leg of a journey (from or to a station, or far): shown with its times in the plan, and labelled on the map.
+const isTrip = (a, b) => { const k = kmRaw(a, b); return k >= 0.12 && a[0] !== b[0] && (/^[to]$/.test(a[3]) || /^[to]$/.test(b[3]) || k >= 12); };
+const MCOL = { shinkansen: "#1769b5", train: "#2c7a5b", metro: "#2c7a5b", tram: "#2c7a5b", bus: "#b0660f", car: "#555c66", taxi: "#555c66", plane: "#6a4bb5", ropeway: "#a23a6a", boat: "#16808a", walk: "#7a8089" };
+function legPath(a, b) { const V = window.VIA || {}, k = V[a[0] + ">" + b[0]] || (V[b[0] + ">" + a[0]] || []).slice().reverse(); return [[a[1], a[2]], ...k, [b[1], b[2]]]; }
+// All the journey legs of a day, in order.
+function tripLegs(e, sch) {
+	const pos = (k) => k.split(":").map(Number), out = [];
+	for (const k of Object.keys(sch).filter((x) => /^\d+:\d+$/.test(x)).sort((x, y) => pos(x)[0] - pos(y)[0] || pos(x)[1] - pos(y)[1])) if (!sch[k].again) for (const [a, b] of sch[k].segs || []) if (isTrip(a, b)) out.push([a, b, legInfo(a, b)]);
+	for (const [a, b] of sch.back || []) if (isTrip(a, b)) out.push([a, b, legInfo(a, b)]);
+	return out;
+}
 // A leg between two steps: one line (mode · time · price) that opens on the details, the ticket and Google's route.
-function legRow(a, b) {
+function legRow(a, b, dep) {
 	if (!a || !b || a[0] === b[0] || kmRaw(a, b) < 0.12) return "";
 	const L = legInfo(a, b), tm = L.mode === "car" ? "driving" : L.mode === "walk" ? "walking" : "transit";
 	const url = `https://www.google.com/maps/dir/?api=1&origin=${a[2]},${a[1]}&destination=${b[2]},${b[1]}&travelmode=${tm}`;
@@ -304,7 +316,9 @@ function legRow(a, b) {
 	const price = L.plab ? eurify(L.plab) : L.price ? `≈ ${yenE(L.price)} par personne` : "";
 	const buy = B ? (B.key === "suica" ? `<span class="lbuy">Carte Suica</span>` : `<a class="lbuy" href="${B.url}" target="_blank" rel="noopener">Acheter · ${esc(B.lab)} ↗</a>`) : "";
 	const sum = [esc(legName(L)), L.min ? fmtMin(L.min) : "", L.price ? `${yen(L.price)} · ${eur(L.price)}` : ""].filter(Boolean).join(" · ");
-	return `<details class="leg m-${L.mode}"><summary><i>${MODE[L.mode] || "→"}</i><span>${sum}</span></summary><div class="lgb"><p>${esc(L.how)}</p>${price ? `<p class="lp">${esc(price)}</p>` : ""}<p class="la">${buy}<a href="${url}" target="_blank" rel="noopener">Itinéraire Google Maps ↗</a></p></div></details>`;
+	const big = isTrip(a, b);
+	const head = big ? `<span><b>${esc(legName(L))}</b><small>${[dep != null ? `${m2hm(dep)} → ${m2hm(dep + (L.min || 0))}` : "", L.min ? fmtMin(L.min) : "", L.price ? `${yen(L.price)} · ${eur(L.price)}` : ""].filter(Boolean).map((x) => `<span class="nw">${x}</span>`).join(" · ")}</small></span>` : `<span>${sum}</span>`;
+	return `<details class="leg m-${L.mode}${big ? " big" : ""}" style="--mc:${MCOL[L.mode] || "#7a8089"}"><summary><i>${MODE[L.mode] || "→"}</i>${head}</summary><div class="lgb"><p>${esc(L.how)}</p>${price ? `<p class="lp">${esc(price)}</p>` : ""}<p class="la">${buy}<a href="${url}" target="_blank" rel="noopener">Itinéraire Google Maps ↗</a></p></div></details>`;
 }
 const tmLabel = (t) => !t ? "" : t.multi ? `≈ ${fmtMin(t.dur)} par jour` : t.dur ? `${m2hm(t.start)} → ${m2hm(t.end)} · ${fmtMin(t.dur)}` : m2hm(t.start);
 
@@ -322,20 +336,36 @@ const cleanHotel = (n) => String(n || "").replace(/ \(idée\)/, "");
 function timeline(d, e, N, sch) {
 	const tl = [], used = new Set(), hnote = [];
 	const hotelIdx = e.pts.findIndex((p) => p[3] === "h");
-	let hotelAt = null, lastCity = null;
+	let hotelAt = null, lastCity = null, lastSta = null;
+	const sta = (p, time, note, i) => `<div class="step sta"${i != null ? ` data-pi="${i}"` : ""}><time>${time != null ? m2hm(time) : ""}</time><i class="nb"></i><p class="mv"><b>${esc(p[0])}</b>${note ? `<span>${esc(note)}</span>` : ""}</p></div>`;
 	const multiCity = dayCities(e).length > 1;
 	(e.slots || []).forEach(([lab, steps], si) => {
 		if (sch["arr:" + si]?.length) for (const [a, b] of sch["arr:" + si]) tl.push(legRow(a, b));
-		tl.push(`<h5 class="sec${dayLike(lab) ? " dl" : ""}">${esc(lab)}</h5>`);
+		const h5 = `<h5 class="sec${dayLike(lab) ? " dl" : ""}">${esc(lab)}</h5>`, late = si > 0 && sch[si + ":0"]?.segs?.some(([a, b]) => isTrip(a, b)); // a journey is not cut by the title of the next moment
+		if (!late) tl.push(h5);
 		steps.forEach(([i, txt], k) => {
 			const p = i != null ? e.pts[i] : null, t = sch[si + ":" + k];
-			if (multiCity && p && p[3] !== "o") {
+			// the journey first: where we leave from, each train with its times, each change; then where we are
+			if (t?.segs?.length && !t.again) {
+				let clock = t.dep;
+				t.segs.forEach(([a, b], n) => {
+					if (isTrip(a, b) && lastSta !== a[0] && (a[3] === "t" || a[3] === "o")) tl.push(sta(a, clock, "", null));
+					tl.push(legRow(a, b, clock)); clock += legOf(a, b); lastSta = b[0];
+					if (n < t.segs.length - 1 && isTrip(a, b) && b[3] === "t") tl.push(sta(b, clock, "", null));
+				});
+			}
+			if (late && k === 0) tl.push(h5);
+			if (p) lastSta = p[0];
+			if (multiCity && p && p[3] === "s") {
 				const c = cityOf(p), key = c ? c.name : "en route";
 				if (key !== lastCity) { tl.push(c ? `<div class="cdiv"><b>${esc(c.name)}</b><small>${esc(c.jp)}</small></div>` : `<div class="cdiv road"><b>En route</b></div>`); lastCity = key; }
 			}
-			if (t?.segs?.length && !t.again) for (const [a, b] of t.segs) tl.push(legRow(a, b));
-			if (!p || p[3] === "t") { tl.push(`<div class="step go"><time>${t && !t.multi ? m2hm(t.start) : ""}</time><i class="nb"></i><p class="mv">${p ? `<b>${esc(p[0])}</b> · ` : ""}${esc(txt)}</p></div>`); return; }
-			if (p[3] === "h" && e.hotel) { hnote.push(txt); if (t && hotelAt == null && !t.multi) hotelAt = t.start; return; }
+			if (p?.[3] === "t") { tl.push(sta(p, t && !t.multi ? t.arr : null, txt, i)); return; }
+			if (!p) { tl.push(`<div class="step go"><time>${t && !t.multi ? m2hm(t.start) : ""}</time><i class="nb"></i><p class="mv">${p ? `<b>${esc(p[0])}</b> · ` : ""}${esc(txt)}</p></div>`); return; }
+			if (p[3] === "h" && e.hotel) {
+				if (t && !t.again && t.segs?.some(([a, b]) => isTrip(a, b))) { tl.push(`<div class="step sta arr" data-pi="${i}"><time>${m2hm(t.arr)}</time><i class="nb">⌂</i><p class="mv"><b>${esc(/idée|réservé/.test(e.hotel.name) ? p[0].replace(/ \(idée\)/, "") : cleanHotel(e.hotel.name))}</b><span>${esc(txt)}</span></p></div>`); hotelAt = hotelAt ?? t.arr; return; }
+				hnote.push(txt); if (t && hotelAt == null && !t.multi) hotelAt = t.start; return;
+			}
 			if (used.has(i)) { tl.push(`<div class="step go again" data-pi="${i}"><time>${t && !t.multi ? m2hm(t.start) : ""}</time><i class="nb">${N[i]}</i><button type="button" class="mv pc2" data-pi="${i}"><b>${esc(p[0])}</b> · ${esc(txt)}</button></div>`); return; }
 			used.add(i);
 			tl.push(stopCard(e, i, N, txt, t, d));
@@ -358,8 +388,8 @@ function facts(d, e, sch) {
 	const out = [];
 	const hi = e.pts.findIndex((p) => p[3] === "h");
 	if (e.hotel) out.push(["Nuit", `<button type="button" class="stay2" ${hi >= 0 ? `data-pi="${hi}"` : ""}><i>⌂</i>${esc(cleanHotel(e.hotel.name))}</button>${/\(idée\)/.test(e.hotel.name) ? ` <em class="idea">idée</em>` : ""}`]);
-	const mv = (e.slots || []).flatMap((s) => s[1]).find(([k]) => k != null && e.pts[k] && e.pts[k][3] === "t");
-	if (mv) out.push(["Trajet", esc(mv[1])]);
+	const tr = tripLegs(e, sch).filter(([, , L]) => L.mode !== "walk"), trMin = tr.reduce((s, [, , L]) => s + (L.min || 0), 0);
+	if (trMin >= 40) out.push(["Trajet", `<span class="trj">${tr.map(([, , L]) => `<span style="--mc:${MCOL[L.mode] || "#7a8089"}">${MODE[L.mode] || ""} ${fmtMin(L.min)}</span>`).join("<i>›</i>")}</span><small>≈ ${fmtMin(trMin)} de transport</small>`]);
 	const tms = Object.entries(sch).filter(([k]) => k.includes(":") && !k.startsWith("arr:")).map(([, t]) => t).filter((t) => t && !t.multi && !t.again);
 	const stops = e.pts.filter((p) => p[3] === "s").length;
 	const span = tms.length ? `${m2hm(Math.min(...tms.map((t) => t.start)))} → ${m2hm(Math.max(...tms.map((t) => t.end)))}` : "";
@@ -754,7 +784,7 @@ async function initMap() {
 	map.addListener("idle", () => { pushCtx(); if (X?.tab === "around" && !["ours", "fav"].includes(X.src) && userMoved && moved()) $("here").hidden = false; });
 	map.addListener("dragstart", () => { userMoved = true; });
 	drawTrip();
-	if (act) { drawDay(act); jump(clusterView(act) || viewForDay(act)); }
+	if (act) { drawDay(act); jump(viewForDay(act)); showDay(act); }
 	drawFavs();
 	drawPi();
 }
@@ -763,6 +793,9 @@ function declutter() {
 	if (!gOK) return;
 	const c = camNow(), s = 256 * 2 ** c.z, W = mapEl.clientWidth, H = mapEl.clientHeight;
 	const boxes = [];
+	// a leg too short on screen for its label: hidden until one zooms in
+	const legs = L.day.filter((m) => m.leg);
+	for (const m of legs) { const [a, b] = m.leg; m.content.classList.toggle("off", Math.hypot(mx(a[0]) - mx(b[0]), my(a[1]) - my(b[1])) * s < 95); }
 	const has = (m, c) => m.content.classList.contains(c);
 	const rank = (m) => (has(m, "hl") ? 0 : has(m, "s") || has(m, "h") || has(m, "city") ? 1.5 : has(m, "pi") || has(m, "fav") || has(m, "n") ? 2 : has(m, "a") ? 4 : 3);
 	const items = [...L.pi, ...L.favs, ...L.day, ...L.alt, ...L.near, ...L.loc, ...L.around].filter((m) => m.content && m.position).sort((a, b) => rank(a) - rank(b));
@@ -770,7 +803,8 @@ function declutter() {
 		const sp = m.content.querySelector(":scope>span"); if (!sp) continue;
 		const lat = typeof m.position.lat === "function" ? m.position.lat() : m.position.lat, lng = typeof m.position.lng === "function" ? m.position.lng() : m.position.lng;
 		const x = W / 2 + (mx(lng) - c.x) * s, y = H / 2 + (my(lat) - c.y) * s, w = sp.offsetWidth || sp.textContent.length * 7 + 18;
-		const b = [x - 16, y - 13, x + 20 + w, y + 13];
+		const lf = x < W && x + 24 + w > W - 56; m.content.classList.toggle("lf", lf); // near the right edge the name goes to the left
+		const b = lf ? [x - 20 - w, y - 13, x + 16, y + 13] : [x - 16, y - 13, x + 20 + w, y + 13];
 		const hit = boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
 		m.content.classList.toggle("nolab", hit);
 		boxes.push(hit ? [x - 16, y - 16, x + 16, y + 16] : b);
@@ -812,13 +846,27 @@ function drawDay(d) {
 		line("day", e.route.map((i) => ({ lat: e.pts[i][2], lng: e.pts[i][1] })), { weight: 3 });
 		return;
 	}
-	if (e.route?.length > 1) line("day", e.route.map((i) => ({ lat: e.pts[i][2], lng: e.pts[i][1] })));
+	const sch = schedule(d, e), at = {};
+	Object.entries(sch).forEach(([k, t]) => { if (!/^\d+:\d+$/.test(k) || t.multi) return; const [a, b] = k.split(":"), i = e.slots[a][1][b][0]; if (at[i] == null) at[i] = t.arr; });
+	// journeys: the real line in the colour of the transport, with its mode and time; walks and city hops stay dashed
+	const drawn = new Set(), LL = (q) => ({ lat: q[1], lng: q[0] });
+	for (let k = 1; k < (e.route || []).length; k++) {
+		const a = e.pts[e.route[k - 1]], b = e.pts[e.route[k]], key = [a[0], b[0]].sort().join(">"); if (a === b || drawn.has(key)) continue; drawn.add(key);
+		if (!isTrip(a, b)) { line("day", [LL([a[1], a[2]]), LL([b[1], b[2]])]); continue; }
+		const G = legInfo(a, b), path = legPath(a, b), c = MCOL[G.mode] || "#7a8089";
+		line("day", path.map(LL), { color: "#ffffff", dashed: false, weight: 9, opacity: 0.9, z: 1 }); line("day", path.map(LL), { color: c, dashed: G.mode === "walk", weight: G.mode === "walk" ? 3 : 5, z: 3 });
+		if (kmRaw(a, b) < 1.5 || G.mode === "walk") continue;
+		const seg = path.slice(1).map((q, n) => kmRaw([0, ...path[n]], [0, ...q])), half = seg.reduce((x, y) => x + y, 0) / 2; let acc = 0, n = 0; while (n < seg.length - 1 && acc + seg[n] < half) acc += seg[n++];
+		const f = seg[n] ? (half - acc) / seg[n] : 0, mid = [0, 1].map((x) => path[n][x] + (path[n + 1][x] - path[n][x]) * f);
+		const el = marker("day", { lat: mid[1], lng: mid[0], cls: "lg", html: `<b>${MODE[G.mode] || ""} ${fmtMin(G.min)}</b>`, z: 22, title: `${a[0]} → ${b[0]} · ${legName(G)}`, onClick: () => fly(viewFor(path, 13)) }); el.style.setProperty("--c", c); L.day[L.day.length - 1].leg = [path[0], path[path.length - 1]];
+	}
+	mapView(d);
 	e.pts.forEach((p, i) => {
 		const t = p[3];
 		const lab = t === "h" ? `Ce soir · ${p[0]}` : p[0];
 		const ph = p[4] ? `<div class="ph2"><img src="${IMG(p[4])}" alt=""></div>` : `<div class="ph2" data-g="${i}"></div>`;
 		if (t === "o") return marker("day", { lat: p[2], lng: p[1], cls: "t o", html: `<b>↗</b><span>${esc(lab)}</span>`, z: 18, title: p[0], onClick: () => fly(viewFor([[p[1], p[2]]], 13)) });
-		marker("day", { lat: p[2], lng: p[1], cls: t === "h" ? "h" : t === "t" ? "t" : "s", html: `${t !== "t" ? ph : ""}<b>${t === "h" ? "⌂" : t === "t" ? "" : N[i]}</b><span>${esc(lab)}</span>`, z: t === "s" ? 30 : t === "h" ? 25 : 20, title: p[0], onClick: () => openStop(d, i), data: { pi: i } });
+		marker("day", { lat: p[2], lng: p[1], cls: t === "h" ? "h" : t === "t" ? "t" : "s", html: `${t !== "t" ? ph : ""}<b>${t === "h" ? "⌂" : t === "t" ? "" : N[i]}</b><span>${(t === "t" || t === "h") && at[i] != null && isTripDay(e, sch) ? `<em>${m2hm(at[i])}</em> ` : ""}${esc(lab)}</span>`, z: t === "s" ? 30 : t === "h" ? 25 : 20, title: p[0], onClick: () => openStop(d, i), data: { pi: i } });
 	});
 	requestAnimationFrame(declutter);
 }
@@ -883,17 +931,27 @@ const viewForDay = (d) => { const e = eff(d); return viewFor(e.pts.map((p) => [p
 // Where the day is actually spent: stops + hotel. On travel days the camera shows the whole leg first, then lands here.
 function clusterView(d) {
 	const e = eff(d); if (d.view === "all") return null;
-	const core = e.pts.filter((p) => p[3] === "s" || p[3] === "h"); if (core.length < 1) return null;
+	let core = e.pts.filter((p) => p[3] === "s" || p[3] === "h"); if (core.length < 1) return null;
+	if (core.length === 1) core = e.pts.filter((p) => kmRaw(p, core[0]) < 25); // nothing to visit: the arrival, with its last changes
 	const far = e.pts.some((p) => (p[3] === "t" || p[3] === "o") && Math.min(...core.map((c) => kmRaw(c, p))) > 12);
 	const spread = Math.max(0, ...core.flatMap((a) => core.map((b) => kmRaw(a, b))));
 	return far && spread < 60 ? viewFor(core.map((p) => [p[1], p[2]]), 15.3) : null;
 }
 let landT = 0;
+const tripMin = (e, sch) => tripLegs(e, sch).reduce((s, [, , L]) => s + (L.min || 0), 0);
+const isTripDay = (e, sch) => tripMin(e, sch) >= 90;
+// "The whole journey" / "on the spot": two framings of a travel day, one tap apart.
+function mapView(d, on) {
+	let el = $("mapview"); if (!el) { el = document.createElement("div"); el.id = "mapview"; el.innerHTML = `<button type="button" data-mv="trip">Tout le trajet</button><button type="button" data-mv="spot">Sur place</button>`; document.body.append(el); el.onclick = (ev) => { const b = ev.target.closest("[data-mv]"); if (!b || !act) return; clearTimeout(landT); fly(b.dataset.mv === "trip" ? viewForDay(act) : clusterView(act) || viewForDay(act)); mapView(act, b.dataset.mv); }; }
+	el.hidden = d.view === "all" || !clusterView(d);
+	if (on) el.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.mv === on));
+}
 function showDay(d) {
 	clearTimeout(landT);
 	const c = clusterView(d);
-	fly(viewForDay(d));
-	if (c) landT = setTimeout(() => { if (act === d && sheet.hidden && !tour) fly(c); }, reduced() ? 0 : 2600);
+	fly(viewForDay(d)); mapView(d, "trip");
+	const e = eff(d);
+	if (c && !isTripDay(e, schedule(d, e))) landT = setTimeout(() => { if (act === d && sheet.hidden && !tour) { fly(c); mapView(d, "spot"); } }, reduced() ? 0 : 2600);
 }
 let anim = 0, flyTarget = null;
 function camNow() { const c = map.getCenter(); return { x: mx(c.lng()), y: my(c.lat()), z: map.getZoom() }; }
