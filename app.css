@@ -655,3 +655,5 @@ body:has(#sheet:not([hidden])) .pibtn{right:calc(var(--panel) + var(--gap) * 2)}
 .mk.lg.off{display:none}
 .mk.lf>span{left:auto;right:18px}
 .leg.big summary .nw{display:inline;white-space:nowrap}
+.wait{margin:0 0 6px 100px;font-size:12.5px;font-weight:700;color:var(--mut)}
+@media (max-width:900px){.wait{margin-left:78px}}

@@ -243,14 +243,17 @@ function schedule(d, e) {
 			const p = i != null ? e.pts[i] : null; if (!p) return;
 			if (seen.has(i) && p[3] === "s") { out[si + ":" + k] = { ...seen.get(i), again: true }; return; }
 			segs = [];
-			const dep = time, travel = prev === i ? 0 : advanceTo(i);
-			time += travel;
+			const dep = time; if (prev !== i) advanceTo(i);
+			// each leg with its real times: a train with a fixed departure is waited for
+			let clock = time; const segT = segs.map(([a, b]) => { const key = a[0] + ">" + b[0], fx = TM.dep?.[d.id + "|" + key] ?? TM.dep?.[key]; if (fx) clock = Math.max(clock, hm2m(fx)); const s0 = clock; clock += legOf(a, b); return [s0, clock]; });
+			const travel = clock - time;
+			time = clock;
 			const arr = time;
 			const activity = (p[3] === "s" && (TM.dur[p[0]] ?? 60) > 0) || (p[3] === "h" && durOf(p, txt) > 20);
 			if (activity && k === 0 && si > 0 && TM.slots[lab]) time = Math.max(time, hm2m(TM.slots[lab])); // the first moment starts when the day starts
 			if (activity && TM.at[p[0]]) time = Math.max(time, hm2m(TM.at[p[0]]));
 			const dur = durOf(p, txt);
-			const t = { start: time, end: time + dur, dur, travel, dep, arr, segs, multi: dayLike(lab) && lab.includes("–") };
+			const t = { start: time, end: time + dur, dur, travel, dep, arr, segs, segT, multi: dayLike(lab) && lab.includes("–") };
 			out[si + ":" + k] = t; seen.set(i, t);
 			time += dur; prev = i;
 		});
@@ -336,7 +339,7 @@ const cleanHotel = (n) => String(n || "").replace(/ \(idée\)/, "");
 function timeline(d, e, N, sch) {
 	const tl = [], used = new Set(), hnote = [];
 	const hotelIdx = e.pts.findIndex((p) => p[3] === "h");
-	let hotelAt = null, lastCity = null, lastSta = null;
+	let hotelAt = null, lastCity = null, lastSta = null, staAt = null; // staAt: the last station and when we got there
 	const sta = (p, time, note, i) => `<div class="step sta"${i != null ? ` data-pi="${i}"` : ""}><time>${time != null ? m2hm(time) : ""}</time><i class="nb"></i><p class="mv"><b>${esc(p[0])}</b>${note ? `<span>${esc(note)}</span>` : ""}</p></div>`;
 	const multiCity = dayCities(e).length > 1;
 	(e.slots || []).forEach(([lab, steps], si) => {
@@ -347,15 +350,16 @@ function timeline(d, e, N, sch) {
 			const p = i != null ? e.pts[i] : null, t = sch[si + ":" + k];
 			// the journey first: where we leave from, each train with its times, each change; then where we are
 			if (t?.segs?.length && !t.again) {
-				let clock = t.dep;
 				t.segs.forEach(([a, b], n) => {
+					const [clock, end] = t.segT[n];
 					if (isTrip(a, b) && lastSta !== a[0] && (a[3] === "t" || a[3] === "o")) tl.push(sta(a, clock, "", null));
-					tl.push(legRow(a, b, clock)); clock += legOf(a, b); lastSta = b[0];
-					if (n < t.segs.length - 1 && isTrip(a, b) && b[3] === "t") tl.push(sta(b, clock, "", null));
+					if (isTrip(a, b) && staAt?.[0] === a[0] && clock - staAt[1] >= 12) tl.push(`<p class="wait">${fmtMin(clock - staAt[1])} sur place</p>`);
+					tl.push(legRow(a, b, clock)); lastSta = b[0]; staAt = [b[0], end];
+					if (n < t.segs.length - 1 && isTrip(a, b) && b[3] === "t") tl.push(sta(b, end, "", null));
 				});
 			}
 			if (late && k === 0) tl.push(h5);
-			if (p) lastSta = p[0];
+			if (p) { lastSta = p[0]; if (p[3] !== "t") staAt = null; }
 			if (multiCity && p && p[3] === "s") {
 				const c = cityOf(p), key = c ? c.name : "en route";
 				if (key !== lastCity) { tl.push(c ? `<div class="cdiv"><b>${esc(c.name)}</b><small>${esc(c.jp)}</small></div>` : `<div class="cdiv road"><b>En route</b></div>`); lastCity = key; }
