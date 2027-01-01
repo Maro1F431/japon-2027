@@ -45,7 +45,7 @@ window.TIMING = {
     "Gare de Naganohara-Kusatsuguchi>Gare d’Ueno": 139,
     "Gare de Kawaguchiko>Tokyo, avec Alexandre et Ossama": 125,
     "Pagode Chūreitō>Gare de Kawaguchiko": 25,
-    "Demachiyanagi>Mitsui Garden Shijō": 25,
+    "Demachiyanagi>Hôtel à Kyoto": 25,
     "Gare de Kibuneguchi>Demachiyanagi": 28,
     "Kibune>Gare de Kibuneguchi": 12,
     "Demachiyanagi>Kurama-dera": 45,
@@ -55,8 +55,8 @@ window.TIMING = {
     "Gare de Tokyo>Shin-Ōsaka": 150,
     "Haneda>Hôtel à Asakusa": 50, "Gare de Tokyo>Le Fuji, côté E": 40, "Le Fuji, côté E>Shin-Ōsaka": 110, "Shin-Ōsaka>Logement à Namba": 35,
     "Logement à Namba>Parc aux daims": 55, "Tōdai-ji>Imamiya Ebisu": 60, "Depuis Logement à Namba>Gare Karasuma": 60,
-    "Pont Togetsukyō>Mitsui Garden Shijō": 35, "Mitsui Garden Shijō>Kurama-dera": 55, "Kurama-dera>Kibune": 70, "Kibune>Ginkaku-ji": 60,
-    "Gare de Kyoto>Odawara": 125, "Mitsui Garden Shijō>Gare de Kyoto": 20, "Odawara>Hakone-Yumoto": 20, "Hakone-Yumoto>Ryokan à Miyanoshita": 30, "Gare de Kyoto>Kinosaki Onsen": 145,
+    "Pont Togetsukyō>Hôtel à Kyoto": 35, "Hôtel à Kyoto>Kurama-dera": 55, "Kurama-dera>Kibune": 70, "Kibune>Ginkaku-ji": 60,
+    "Gare de Kyoto>Odawara": 125, "Hôtel à Kyoto>Gare de Kyoto": 20, "Odawara>Hakone-Yumoto": 20, "Hakone-Yumoto>Ryokan à Miyanoshita": 30, "Gare de Kyoto>Kinosaki Onsen": 145,
     "Ryokan de Hakone>Ōwakudani": 40, "Ryokan de Hakone>Torii du lac Ashi": 45, "Ōwakudani>Torii du lac Ashi": 60, "Torii du lac Ashi>Gare de Mishima": 53, "Gare de Mishima>Ryokan au lac Kawaguchi": 100, "Ryokan au lac>Pagode Chūreitō": 20,
     "Pagode Chūreitō>Tokyo, avec Alexandre et Ossama": 180, "Tokyo, avec Alexandre et Ossama>Gare de Yamagata": 169, "Gare de Yamagata>Zaō Onsen": 40,
     "Zaō Onsen>Gare de Yamagata": 40, "Gare de Yamagata>Tokyo": 163, "Tokyo>Haneda": 40, "Haneda>New Chitose": 150, "New Chitose>Sapporo": 40,
@@ -70,9 +70,9 @@ window.TIMING = {
     "Asakusa>Gare de Tōbu-Nikkō": 120, "Ryokan à Nikkō>Cascade de Kegon": 45, "Cascade de Kegon>Ryokan à Nikkō": 45,
     "Chez Alexandre>Grand Bouddha de Kamakura": 75, "Grand Bouddha de Kamakura>Chez Alexandre": 75, "Depuis Shirakawa-gō>Chez Alexandre": 240,
     "Chez Alexandre>Haneda": 40, "Gare de Kanazawa>Takayama, Sanmachi": 140, "Takayama, Sanmachi>Shirakawa-gō": 50,
-    "Mitsui Garden Shijō>Gare de Hiroshima": 110, "Mémorial de la paix>Torii de Miyajima": 60, "Torii de Miyajima>Mitsui Garden Shijō": 150,
+    "Hôtel à Kyoto>Gare de Hiroshima": 110, "Mémorial de la paix>Torii de Miyajima": 60, "Torii de Miyajima>Hôtel à Kyoto": 150,
     "Logement à Namba>Château de Himeji": 60, "Château de Himeji>Marché Kuromon": 60, "Les monstres de neige>Ginzan Onsen": 90,
     "Ginzan Onsen>La pension": 90, "Tokyo>Ryōgoku Kokugikan": 20, "Ryōgoku Kokugikan>Haneda": 45, "Sapporo>Festival de glace du lac Shikotsu": 80,
-    "Festival de glace du lac Shikotsu>New Chitose": 45, "Hôtel à deux, Ginza (idée)>Yanaka Ginza": 30, "Akihabara>Gādo-shita d’Yūrakuchō": 15, "Jardin Hama-rikyū>teamLab Planets": 30, "teamLab Planets>Tsukishima, rue du monja": 20, "Hôtel à deux, Ginza (idée)>Jardin du musée Nezu": 25, "Jardin du musée Nezu>Shimokitazawa": 30, "Shimokitazawa>Sangenjaya, Sankaku Chitai": 20, "Sangenjaya, Sankaku Chitai>Hôtel à deux, Ginza (idée)": 35, "Hôtel à deux, Ginza (idée)>Grand Bouddha de Kamakura": 75, "Komachi-dōri>Hôtel à deux, Ginza (idée)": 70, "Petit-déjeuner dans un kissaten>Yanaka Ginza": 20, "Yanaka Ginza>Gare de Tokyo": 20, "Petit-déjeuner dans un kissaten>Gare de Tokyo": 25, "Marché Kuromon>Château d’Osaka": 25, "Château d’Osaka>Umeda Sky Building": 30, "Mitsui Garden Shijō>Kiyomizu-dera": 25, "Sannenzaka>Fushimi Inari": 30, "Fushimi Inari>Pontochō": 25, "Pont Togetsukyō>Kiyamachi": 40, "Mitsui Garden Shijō>Chemin du Philosophe": 30, "Ginkaku-ji>Kurama-dera": 55, "Kibune>Mitsui Garden Shijō": 70, "Torii du lac Ashi>Pagode Chūreitō": 150, "Pagode Chūreitō>Ryokan au lac Kawaguchi": 20, "Ryokan au lac>Parc Ōishi": 15, "Parc Ōishi>Tokyo, avec Alexandre et Ossama": 140, "Cross Hotel Sapporo>Mont Moiwa": 35, "Mont Moiwa>Susukino": 30, "Marché Kuromon>Château de Himeji": 60, "Château de Himeji>Umeda Sky Building": 50, "Tsukishima, rue du monja>Tour de Tokyo": 20, "Tour de Tokyo>Hôtel à deux, Ginza (idée)": 20
+    "Festival de glace du lac Shikotsu>New Chitose": 45, "Hôtel à deux, Ginza (idée)>Yanaka Ginza": 30, "Akihabara>Gādo-shita d’Yūrakuchō": 15, "Jardin Hama-rikyū>teamLab Planets": 30, "teamLab Planets>Tsukishima, rue du monja": 20, "Hôtel à deux, Ginza (idée)>Jardin du musée Nezu": 25, "Jardin du musée Nezu>Shimokitazawa": 30, "Shimokitazawa>Sangenjaya, Sankaku Chitai": 20, "Sangenjaya, Sankaku Chitai>Hôtel à deux, Ginza (idée)": 35, "Hôtel à deux, Ginza (idée)>Grand Bouddha de Kamakura": 75, "Komachi-dōri>Hôtel à deux, Ginza (idée)": 70, "Petit-déjeuner dans un kissaten>Yanaka Ginza": 20, "Yanaka Ginza>Gare de Tokyo": 20, "Petit-déjeuner dans un kissaten>Gare de Tokyo": 25, "Marché Kuromon>Château d’Osaka": 25, "Château d’Osaka>Umeda Sky Building": 30, "Hôtel à Kyoto>Kiyomizu-dera": 25, "Sannenzaka>Fushimi Inari": 30, "Fushimi Inari>Pontochō": 25, "Pont Togetsukyō>Kiyamachi": 40, "Hôtel à Kyoto>Chemin du Philosophe": 30, "Ginkaku-ji>Kurama-dera": 55, "Kibune>Hôtel à Kyoto": 70, "Torii du lac Ashi>Pagode Chūreitō": 150, "Pagode Chūreitō>Ryokan au lac Kawaguchi": 20, "Ryokan au lac>Parc Ōishi": 15, "Parc Ōishi>Tokyo, avec Alexandre et Ossama": 140, "Cross Hotel Sapporo>Mont Moiwa": 35, "Mont Moiwa>Susukino": 30, "Marché Kuromon>Château de Himeji": 60, "Château de Himeji>Umeda Sky Building": 50, "Tsukishima, rue du monja>Tour de Tokyo": 20, "Tour de Tokyo>Hôtel à deux, Ginza (idée)": 20
   }
 };
