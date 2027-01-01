@@ -2,7 +2,7 @@
 // and the fixed moments (opening, sunset, events). Durations in minutes, door to door, from known schedules (≈).
 // Short legs inside a city are estimated from the distance (walk, metro). See schedule() in app.js.
 window.TIMING = {
-  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "11:00", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:00", d10: "10:00", d11: "08:15", d12: "09:30", d12b: "09:30", d13: "09:30", d14: "10:30", d14b: "10:30", d15: "09:00", d16: "10:00", d16n: "10:30", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
+  start: { d1: "17:00", d2: "09:30", d3: "10:30", d4: "10:00", d5: "09:45", d6: "10:30", d7: "10:30", d8: "10:30", d9: "10:00", d10: "10:00", d11: "08:15", d12: "09:30", d12b: "09:30", d13: "09:30", d14: "10:30", d14b: "10:30", d15: "09:00", d16: "10:00", d16n: "10:30", d16b: "13:00", d16c: "10:30", d16d: "12:30", d17: "10:30", d18: "10:30", d18b: "10:30", d18c: "10:30", d18d: "10:30", d19: "07:00" },
   // earliest time for a place (it opens then, or it's the right moment)
   at: { "Shikisai-no-oka, les collines de Biei": "13:00", "Cascade Shirahige": "17:55", "Étang bleu": "17:00", "Musée de la bière Sapporo": "14:00", "Kinkaku-ji": "10:30", "Umeda Sky Building": "16:15", "Imamiya Ebisu": "18:30", "Sanctuaire Yasaka": "18:30", "Pontochō": "20:00", "Shibuya Sky": "16:00", "Omoide Yokochō": "19:00", "Festival de glace": "19:30", "Shirakawa-gō": "16:30", "Ura-Namba": "19:30", "Dōtonbori": "18:30", "Hōzenji Yokochō": "20:30", "Zoo d’Asahiyama": "13:00", "Ryōgoku Kokugikan": "14:00", "Ginzan Onsen": "17:00", "Festival de glace du lac Shikotsu": "17:00", "Les monstres de neige": "16:00", "Akihabara": "16:30", "Gādo-shita d’Yūrakuchō": "19:30", "Marché extérieur de Tsukiji": "10:30", "teamLab Planets": "15:30", "Tsukishima, rue du monja": "19:00", "Tour de Tokyo": "21:00", "Jardin du musée Nezu": "11:00", "Sangenjaya, Sankaku Chitai": "19:30", "Fushimi Inari": "16:00", "Mont Moiwa": "16:30", "Susukino": "19:00", "Kiyamachi": "20:00", "Furarito": "20:00", "Kurama-dera": "13:30", "Canal d’Otaru": "13:30", "Marché Kuromon": "11:00" },
   // a moment of the day: not before
@@ -40,6 +40,7 @@ window.TIMING = {
   },
   // long legs, "from>to"
   leg: {
+    "Hôtel à Asakusa>Gare de Tokyo": 30, "Yanaka Ginza>Hôtel à Asakusa": 30, "Hôtel à Asakusa>Petit-déjeuner dans un kissaten": 12, "Logement à Namba>Marché Kuromon": 20,
     "Gare d’Ueno>Chez Alexandre": 25,
     "Gare de Naganohara-Kusatsuguchi>Gare d’Ueno": 139,
     "Gare de Kawaguchiko>Tokyo, avec Alexandre et Ossama": 125,
@@ -50,10 +51,10 @@ window.TIMING = {
     "Demachiyanagi>Kurama-dera": 45,
     "Ginkaku-ji>Demachiyanagi": 20,
     "Gare d’Osaka-Umeda>Gare Karasuma": 45,
-    "Cross Hotel Osaka>Gare d’Osaka-Umeda": 20,
+    "Logement à Namba>Gare d’Osaka-Umeda": 30,
     "Gare de Tokyo>Shin-Ōsaka": 150,
-    "Haneda>OMO3 Asakusa": 50, "Gare de Tokyo>Le Fuji, côté E": 40, "Le Fuji, côté E>Shin-Ōsaka": 110, "Shin-Ōsaka>Cross Hotel Osaka": 25,
-    "Cross Hotel Osaka>Parc aux daims": 50, "Tōdai-ji>Imamiya Ebisu": 60, "Depuis Cross Hotel Osaka>Gare Karasuma": 60,
+    "Haneda>Hôtel à Asakusa": 50, "Gare de Tokyo>Le Fuji, côté E": 40, "Le Fuji, côté E>Shin-Ōsaka": 110, "Shin-Ōsaka>Logement à Namba": 35,
+    "Logement à Namba>Parc aux daims": 55, "Tōdai-ji>Imamiya Ebisu": 60, "Depuis Logement à Namba>Gare Karasuma": 60,
     "Pont Togetsukyō>Mitsui Garden Shijō": 35, "Mitsui Garden Shijō>Kurama-dera": 55, "Kurama-dera>Kibune": 70, "Kibune>Ginkaku-ji": 60,
     "Gare de Kyoto>Odawara": 125, "Mitsui Garden Shijō>Gare de Kyoto": 20, "Odawara>Hakone-Yumoto": 20, "Hakone-Yumoto>Ryokan à Miyanoshita": 30, "Gare de Kyoto>Kinosaki Onsen": 145,
     "Ryokan de Hakone>Ōwakudani": 40, "Ryokan de Hakone>Torii du lac Ashi": 45, "Ōwakudani>Torii du lac Ashi": 60, "Torii du lac Ashi>Gare de Mishima": 53, "Gare de Mishima>Ryokan au lac Kawaguchi": 100, "Ryokan au lac>Pagode Chūreitō": 20,
@@ -70,7 +71,7 @@ window.TIMING = {
     "Chez Alexandre>Grand Bouddha de Kamakura": 75, "Grand Bouddha de Kamakura>Chez Alexandre": 75, "Depuis Shirakawa-gō>Chez Alexandre": 240,
     "Chez Alexandre>Haneda": 40, "Gare de Kanazawa>Takayama, Sanmachi": 140, "Takayama, Sanmachi>Shirakawa-gō": 50,
     "Mitsui Garden Shijō>Gare de Hiroshima": 110, "Mémorial de la paix>Torii de Miyajima": 60, "Torii de Miyajima>Mitsui Garden Shijō": 150,
-    "Cross Hotel Osaka>Château de Himeji": 60, "Château de Himeji>Marché Kuromon": 60, "Les monstres de neige>Ginzan Onsen": 90,
+    "Logement à Namba>Château de Himeji": 60, "Château de Himeji>Marché Kuromon": 60, "Les monstres de neige>Ginzan Onsen": 90,
     "Ginzan Onsen>La pension": 90, "Tokyo>Ryōgoku Kokugikan": 20, "Ryōgoku Kokugikan>Haneda": 45, "Sapporo>Festival de glace du lac Shikotsu": 80,
     "Festival de glace du lac Shikotsu>New Chitose": 45, "Hôtel à deux, Ginza (idée)>Yanaka Ginza": 30, "Akihabara>Gādo-shita d’Yūrakuchō": 15, "Jardin Hama-rikyū>teamLab Planets": 30, "teamLab Planets>Tsukishima, rue du monja": 20, "Hôtel à deux, Ginza (idée)>Jardin du musée Nezu": 25, "Jardin du musée Nezu>Shimokitazawa": 30, "Shimokitazawa>Sangenjaya, Sankaku Chitai": 20, "Sangenjaya, Sankaku Chitai>Hôtel à deux, Ginza (idée)": 35, "Hôtel à deux, Ginza (idée)>Grand Bouddha de Kamakura": 75, "Komachi-dōri>Hôtel à deux, Ginza (idée)": 70, "Petit-déjeuner dans un kissaten>Yanaka Ginza": 20, "Yanaka Ginza>Gare de Tokyo": 20, "Petit-déjeuner dans un kissaten>Gare de Tokyo": 25, "Marché Kuromon>Château d’Osaka": 25, "Château d’Osaka>Umeda Sky Building": 30, "Mitsui Garden Shijō>Kiyomizu-dera": 25, "Sannenzaka>Fushimi Inari": 30, "Fushimi Inari>Pontochō": 25, "Pont Togetsukyō>Kiyamachi": 40, "Mitsui Garden Shijō>Chemin du Philosophe": 30, "Ginkaku-ji>Kurama-dera": 55, "Kibune>Mitsui Garden Shijō": 70, "Torii du lac Ashi>Pagode Chūreitō": 150, "Pagode Chūreitō>Ryokan au lac Kawaguchi": 20, "Ryokan au lac>Parc Ōishi": 15, "Parc Ōishi>Tokyo, avec Alexandre et Ossama": 140, "Cross Hotel Sapporo>Mont Moiwa": 35, "Mont Moiwa>Susukino": 30, "Marché Kuromon>Château de Himeji": 60, "Château de Himeji>Umeda Sky Building": 50, "Tsukishima, rue du monja>Tour de Tokyo": 20, "Tour de Tokyo>Hôtel à deux, Ginza (idée)": 20
   }
